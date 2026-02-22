@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 155 30% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 155 30% 8%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 142 30% 94%;
+    --secondary-foreground: 142 76% 20%;
+    --muted: 142 20% 96%;
+    --muted-foreground: 142 10% 45%;
+    --accent: 142 40% 90%;
+    --accent-foreground: 142 76% 20%;
+    --border: 142 20% 88%;
+    --input: 142 20% 88%;
+    --ring: 142 76% 36%;
+    --radius: 0.625rem;
+    --font-inter: 'Inter', system-ui, sans-serif;
+  }
+
+  .dark {
+    --background: 155 35% 5%;
+    --foreground: 142 20% 95%;
+    --card: 155 30% 7%;
+    --card-foreground: 142 20% 95%;
+    --primary: 142 70% 50%;
+    --primary-foreground: 155 35% 5%;
+    --secondary: 155 25% 11%;
+    --secondary-foreground: 142 20% 80%;
+    --muted: 155 25% 12%;
+    --muted-foreground: 142 15% 55%;
+    --accent: 155 25% 14%;
+    --accent-foreground: 142 20% 90%;
+    --border: 155 20% 14%;
+    --input: 155 20% 14%;
+    --ring: 142 70% 50%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-inter);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-md bg-white/10 border border-white/20;
+  }
+
+  .glass-dark {
+    @apply backdrop-blur-md bg-black/20 border border-white/10;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-agro-green-400 to-agro-green-600 bg-clip-text text-transparent;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-agro-green-500/10 hover:-translate-y-0.5;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      hsl(142 20% 96%) 0%,
+      hsl(142 30% 90%) 50%,
+      hsl(142 20% 96%) 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
