@@ -34,12 +34,6 @@ dist/
 venv/
 env/
 
-# Large model files (served locally, not in git)
-*.joblib
-*.pkl
-*.h5
-*.onnx
-
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
