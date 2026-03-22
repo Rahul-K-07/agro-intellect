@@ -1,4 +1,4 @@
-# 🌿 AgroIntellect AI
+# 🌿 NicheAtlas
 
 **Lightweight Smart Crop Intelligence Platform**
 
@@ -21,7 +21,7 @@ Indian agriculture employs **58% of the rural workforce**, yet farmers lack acce
 - **Less than 5%** of farmers have access to any AI-powered tool
 - Decades of satellite imagery, weather feeds, and yield data sit unused in scattered silos
 
-AgroIntellect AI unifies **machine learning + satellite NDVI + real-time weather + 20 years of yield history** into one fast, explainable crop advisory system.
+NicheAtlas unifies **machine learning + satellite NDVI + real-time weather + 20 years of yield history** into one fast, explainable crop advisory system.
 
 ---
 
@@ -187,4 +187,4 @@ Server runs at `http://localhost:8000`. The `/predict` page automatically switch
 
 ## 📜 License
 
-MIT © 2026 AgroIntellect AI
+MIT © 2026 NicheAtlas

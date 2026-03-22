@@ -3,15 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Leaf, Menu, X, BarChart2, Map, Brain, Info } from "lucide-react";
+import { Leaf, Menu, X, BarChart2, Map, Brain, Info, Bot, Building2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
     { href: "/predict", label: "Predict", icon: Brain },
+    { href: "/schemes", label: "Schemes", icon: Building2 },
     { href: "/analysis", label: "Analysis", icon: BarChart2 },
     { href: "/kerala-map", label: "Kerala Map", icon: Map },
+    { href: "/assistant", label: "Assistant", icon: Bot },
     { href: "/about", label: "About", icon: Info },
 ];
+
 
 export default function Header() {
     const pathname = usePathname();
@@ -27,9 +30,8 @@ export default function Header() {
                             <Leaf className="h-5 w-5 text-agro-green-400" />
                         </div>
                         <span className="font-bold text-lg tracking-tight">
-                            <span className="gradient-text">Agro</span>
-                            <span className="text-foreground">Intellect</span>
-                            <span className="text-agro-green-400 text-sm font-semibold ml-1">AI</span>
+                            <span className="gradient-text">Niche</span>
+                            <span className="text-foreground">Atlas</span>
                         </span>
                     </Link>
 

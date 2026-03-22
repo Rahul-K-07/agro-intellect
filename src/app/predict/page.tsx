@@ -3,7 +3,7 @@ import PredictClient from "./PredictClient";
 
 export const metadata: Metadata = {
     title: "Crop Prediction",
-    description: "AI-powered crop recommendation using LightGBM, satellite NDVI, and real-time weather data.",
+    description: "AI-powered crop recommendation using RandomForest, satellite NDVI, and real-time weather data.",
 };
 
 export default function PredictPage() {

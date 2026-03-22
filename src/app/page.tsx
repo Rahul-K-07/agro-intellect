@@ -2,7 +2,7 @@ import Link from "next/link";
 import {
     ArrowRight, Brain, BarChart2, Map, Satellite,
     Leaf, CloudRain, Database, Zap, TrendingDown,
-    Users, AlertTriangle, CheckCircle2, ChevronRight,
+    Users, AlertTriangle, CheckCircle2, ChevronRight, Building2,
 } from "lucide-react";
 
 /* ─────────────────────────── DATA ─────────────────────────── */
@@ -40,7 +40,7 @@ const problems = [
 const solution = [
     { step: "01", title: "Enter Your Field Details", desc: "Soil type, land cover, season, and coordinates of your field." },
     { step: "02", title: "Auto-Fetch Live Conditions", desc: "Real-time weather (temperature, humidity, rainfall) + NDVI satellite vegetation index — no manual entry needed." },
-    { step: "03", title: "AI Prediction Runs", desc: "LightGBM model trained on 400+ crop species recommends your top 10 best-fit crops with probability scores." },
+    { step: "03", title: "AI Prediction Runs", desc: "RandomForest model trained on 400+ crop species recommends your top 10 best-fit crops with probability scores." },
     { step: "04", title: "Understand Why", desc: "SHAP explainability shows the top 3 factors driving each recommendation — full transparency." },
 ];
 
@@ -48,7 +48,7 @@ const features = [
     {
         icon: Brain,
         title: "AI Crop Prediction",
-        desc: "LightGBM model trained on 400+ crop species. Enter soil, season, weather — get your top 10 recommendations with confidence scores and SHAP explainability.",
+        desc: "RandomForest model trained on 400+ crop species. Enter soil, season, weather — get your top 10 recommendations with confidence scores and SHAP explainability.",
         href: "/predict",
         color: "from-agro-green-500/20 to-agro-green-700/5",
         badge: "ML · SHAP",
@@ -81,13 +81,23 @@ const features = [
         badge: "Interactive",
         cta: "Open Map",
     },
+    {
+        icon: Building2,
+        title: "Government Scheme Advisor",
+        desc: "Discover 948+ agriculture government schemes with AI-powered RAG search. Filter by state, age, income & BPL status, then chat with the TinyLlama Scheme Advisor.",
+        href: "/schemes",
+        color: "from-violet-500/20 to-violet-700/5",
+        badge: "RAG · AI",
+        cta: "Find Schemes",
+    },
 ];
 
 const techHighlights = [
-    { name: "LightGBM", icon: "⚡", detail: "Gradient-boosted trees for 400+ crop classification" },
+    { name: "RandomForest", icon: "🌲", detail: "Ensemble of decision trees for 400+ crop classification" },
     { name: "SHAP", icon: "🔍", detail: "Explainable AI — top-3 feature contributions per prediction" },
     { name: "Weatherstack API", icon: "🌦️", detail: "Real-time weather by city name or coordinates" },
     { name: "NDVI (GEE)", icon: "🛰️", detail: "30-day satellite vegetation health via Google Earth Engine" },
+    { name: "RAG · ChromaDB", icon: "🏛️", detail: "948 schemes indexed with sentence-transformers + TinyLlama" },
     { name: "Kerala Dataset", icon: "🌿", detail: "300+ Kerala crops with traits, stress tolerance & NDVI" },
     { name: "India Ag CSV", icon: "📊", detail: "State-district-crop yield data spanning 20+ years" },
 ];
@@ -122,7 +132,7 @@ export default function HomePage() {
 
                         {/* Headline */}
                         <h1 className="text-center text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold tracking-tight leading-[1.05] mb-6">
-                            <span className="gradient-text">AgroIntellect</span>
+                            <span className="gradient-text">NicheAtlas</span>
                             <span className="text-foreground"> AI</span>
                         </h1>
 
@@ -132,7 +142,7 @@ export default function HomePage() {
                             but never had.
                         </p>
                         <p className="text-center text-base text-muted-foreground/70 max-w-2xl mx-auto mb-10">
-                            Combining <strong className="text-agro-green-400/90">LightGBM machine learning</strong>,{" "}
+                            Combining <strong className="text-agro-green-400/90">RandomForest machine learning</strong>,{" "}
                             <strong className="text-agro-green-400/90">real-time weather</strong>,{" "}
                             <strong className="text-agro-green-400/90">satellite NDVI</strong>, and{" "}
                             <strong className="text-agro-green-400/90">20+ years of yield history</strong>{" "}
@@ -198,7 +208,7 @@ export default function HomePage() {
                                         inaccessible to the people who need it most.
                                     </p>
                                     <p>
-                                        <strong className="text-agro-green-400">AgroIntellect AI</strong> was built to change that.
+                                        <strong className="text-agro-green-400">NicheAtlas</strong> was built to change that.
                                         We unified every layer of agricultural intelligence — machine learning, satellite sensing,
                                         live weather, and historical yield data — into a single, fast, explainable platform
                                         that anyone can use.
@@ -367,7 +377,7 @@ export default function HomePage() {
                             </Link>
                         </div>
                         <p className="mt-6 text-xs text-muted-foreground">
-                            Powered by open agricultural data · LightGBM · Weatherstack · Google Earth Engine
+                            Powered by open agricultural data · RandomForest · Weatherstack · Google Earth Engine
                         </p>
                     </div>
                 </div>

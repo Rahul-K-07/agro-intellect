@@ -9,14 +9,14 @@ export default function Footer() {
                     <div className="flex items-center gap-2">
                         <Leaf className="h-4 w-4 text-agro-green-400" />
                         <span className="font-semibold text-sm">
-                            <span className="gradient-text">Agro</span>Intellect AI
+                            <span className="gradient-text">Niche</span>Atlas
                         </span>
                     </div>
                     <p className="text-xs text-muted-foreground text-center">
-                        Powered by LightGBM · Google Earth Engine · Weatherstack API · Kerala &amp; India Agriculture Datasets
+                        Powered by RandomForest · Google Earth Engine · Weatherstack API · Kerala &amp; India Agriculture Datasets
                     </p>
                     <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                        <span>© 2026 AgroIntellect AI</span>
+                        <span>© 2026 NicheAtlas</span>
                     </div>
                 </div>
             </div>

@@ -1,0 +1,294 @@
+﻿python : INFO: Use 
+pytorch device_name: 
+cpu
+At line:1 char:1
++ python test_rag.py 
+2>&1 | Out-String | 
+Set-Content -Encoding 
+UTF8 rag ...
++ 
+~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (INFO: Use pyt   
+ orch device_name:     
+cpu:String) [], Re    
+moteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+INFO: Load pretrained 
+SentenceTransformer: 
+all-MiniLM-L6-v2
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/sentence-transform
+ers/all-MiniLM-L6-v2/re
+solve/main/modules.json
+ "HTTP/1.1 307 
+Temporary Redirect"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/api/resolve-cache/
+models/sentence-transfo
+rmers/all-MiniLM-L6-v2/
+c9745ed1d9f207416be6d2e
+6f8de32d1f16199bf/modul
+es.json "HTTP/1.1 200 
+OK"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/sentence-transform
+ers/all-MiniLM-L6-v2/re
+solve/main/config_sente
+nce_transformers.json 
+"HTTP/1.1 307 
+Temporary Redirect"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/api/resolve-cache/
+models/sentence-transfo
+rmers/all-MiniLM-L6-v2/
+c9745ed1d9f207416be6d2e
+6f8de32d1f16199bf/confi
+g_sentence_transformers
+.json "HTTP/1.1 200 OK"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/sentence-transform
+ers/all-MiniLM-L6-v2/re
+solve/main/config_sente
+nce_transformers.json 
+"HTTP/1.1 307 
+Temporary Redirect"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/api/resolve-cache/
+models/sentence-transfo
+rmers/all-MiniLM-L6-v2/
+c9745ed1d9f207416be6d2e
+6f8de32d1f16199bf/confi
+g_sentence_transformers
+.json "HTTP/1.1 200 OK"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/sentence-transform
+ers/all-MiniLM-L6-v2/re
+solve/main/README.md 
+"HTTP/1.1 307 
+Temporary Redirect"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/api/resolve-cache/
+models/sentence-transfo
+rmers/all-MiniLM-L6-v2/
+c9745ed1d9f207416be6d2e
+6f8de32d1f16199bf/READM
+E.md "HTTP/1.1 200 OK"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/sentence-transform
+ers/all-MiniLM-L6-v2/re
+solve/main/modules.json
+ "HTTP/1.1 307 
+Temporary Redirect"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/api/resolve-cache/
+models/sentence-transfo
+rmers/all-MiniLM-L6-v2/
+c9745ed1d9f207416be6d2e
+6f8de32d1f16199bf/modul
+es.json "HTTP/1.1 200 
+OK"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/sentence-transform
+ers/all-MiniLM-L6-v2/re
+solve/main/sentence_ber
+t_config.json 
+"HTTP/1.1 307 
+Temporary Redirect"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/api/resolve-cache/
+models/sentence-transfo
+rmers/all-MiniLM-L6-v2/
+c9745ed1d9f207416be6d2e
+6f8de32d1f16199bf/sente
+nce_bert_config.json 
+"HTTP/1.1 200 OK"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/sentence-transform
+ers/all-MiniLM-L6-v2/re
+solve/main/adapter_conf
+ig.json "HTTP/1.1 404 
+Not Found"
+Warning: You are 
+sending 
+unauthenticated 
+requests to the HF 
+Hub. Please set a 
+HF_TOKEN to enable 
+higher rate limits and 
+faster downloads.
+WARNING: Warning: You 
+are sending 
+unauthenticated 
+requests to the HF 
+Hub. Please set a 
+HF_TOKEN to enable 
+higher rate limits and 
+faster downloads.
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/sentence-transform
+ers/all-MiniLM-L6-v2/re
+solve/main/config.json 
+"HTTP/1.1 307 
+Temporary Redirect"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/api/resolve-cache/
+models/sentence-transfo
+rmers/all-MiniLM-L6-v2/
+c9745ed1d9f207416be6d2e
+6f8de32d1f16199bf/confi
+g.json "HTTP/1.1 200 
+OK"
+Building ChromaDB index...
+
+Loading weights:   0%| 
+         | 0/103 
+[00:00<?, ?it/s]
+Loading weights: 
+100%|##########| 
+103/103 [00:00<00:00, 
+5078.15it/s]
+[1mBertModel LOAD 
+REPORT[0m from: senten
+ce-transformers/all-Min
+iLM-L6-v2
+Key                    
+ | Status     |  | 
+-----------------------
+-+------------+--+-
+embeddings.position_ids
+ | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can 
+be ignored when 
+loading from different 
+task/architecture; not 
+ok if you expect 
+identical arch.[0m
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/sentence-transform
+ers/all-MiniLM-L6-v2/re
+solve/main/config.json 
+"HTTP/1.1 307 
+Temporary Redirect"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/api/resolve-cache/
+models/sentence-transfo
+rmers/all-MiniLM-L6-v2/
+c9745ed1d9f207416be6d2e
+6f8de32d1f16199bf/confi
+g.json "HTTP/1.1 200 
+OK"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/sentence-transform
+ers/all-MiniLM-L6-v2/re
+solve/main/tokenizer_co
+nfig.json "HTTP/1.1 
+307 Temporary Redirect"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/api/resolve-cache/
+models/sentence-transfo
+rmers/all-MiniLM-L6-v2/
+c9745ed1d9f207416be6d2e
+6f8de32d1f16199bf/token
+izer_config.json 
+"HTTP/1.1 200 OK"
+INFO: HTTP Request: 
+GET https://huggingface
+.co/api/models/sentence
+-transformers/all-MiniL
+M-L6-v2/tree/main/addit
+ional_chat_templates?re
+cursive=false&expand=fa
+lse "HTTP/1.1 404 Not 
+Found"
+INFO: HTTP Request: 
+GET https://huggingface
+.co/api/models/sentence
+-transformers/all-MiniL
+M-L6-v2/tree/main?recur
+sive=true&expand=false 
+"HTTP/1.1 200 OK"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/sentence-transform
+ers/all-MiniLM-L6-v2/re
+solve/main/1_Pooling/co
+nfig.json "HTTP/1.1 
+307 Temporary Redirect"
+INFO: HTTP Request: 
+HEAD https://huggingfac
+e.co/api/resolve-cache/
+models/sentence-transfo
+rmers/all-MiniLM-L6-v2/
+c9745ed1d9f207416be6d2e
+6f8de32d1f16199bf/1_Poo
+ling%2Fconfig.json 
+"HTTP/1.1 200 OK"
+INFO: HTTP Request: 
+GET https://huggingface
+.co/api/models/sentence
+-transformers/all-MiniL
+M-L6-v2 "HTTP/1.1 200 
+OK"
+INFO: ChromaDB 
+collection not found � 
+building index from 
+CSV�
+INFO: Loaded 791 
+scheme documents from D
+:\Mainnn\agro-intellect
+\agriculture_schemes.cs
+v
+INFO: Embedding 791 
+scheme documents�
+INFO: \u2705 ChromaDB 
+index built: 791 
+schemes
+Traceback (most recent 
+call last):
+  File "D:\Mainnn\agro-
+intellect\test_rag.py",
+ line 11, in <module>
+    print(f"\n\u2705 
+Index ready: {count} 
+docs indexed")
+  File "C:\Users\RAHUL\
+AppData\Local\Programs\
+Python\Python310\lib\en
+codings\cp1252.py", 
+line 19, in encode
+    return codecs.charm
+ap_encode(input,self.er
+rors,encoding_table)[0]
+UnicodeEncodeError: 
+'charmap' codec can't 
+encode character 
+'\u2705' in position 
+2: character maps to 
+<undefined>
+

@@ -3,7 +3,7 @@ import { Leaf, Brain, Satellite, Database, Globe, BarChart2, Code, Shield } from
 
 export const metadata: Metadata = {
     title: "About",
-    description: "Learn about the AgroIntellect AI platform, its technical architecture, data sources, and AI methodology.",
+    description: "Learn about the NicheAtlas platform, its technical architecture, data sources, and AI methodology.",
 };
 
 const techStack = [
@@ -13,7 +13,7 @@ const techStack = [
         color: "from-agro-green-500/20 to-agro-green-700/10",
         iconColor: "text-agro-green-400",
         items: [
-            { name: "LightGBM", desc: "Gradient boosted trees for multi-class crop classification (400+ species)." },
+            { name: "RandomForest", desc: "Ensemble of decision trees for multi-class crop classification (400+ species)." },
             { name: "SHAP Explainability", desc: "SHapley Additive exPlanations for interpreting top-3 feature contributions." },
             { name: "Probability Calibration", desc: "CalibratedClassifierCV isotonic regression for realistic confidence scores." },
             { name: "PCA + K-Means", desc: "Crop trait clustering for Kerala similarity analysis." },
@@ -60,7 +60,7 @@ const techStack = [
         items: [
             { name: "Next.js 15 App Router", desc: "Server components by default, client islands only where needed." },
             { name: "Dynamic Imports", desc: "Charts, maps, and heavy components lazy-loaded to minimize initial JS bundle." },
-            { name: "FastAPI (Python)", desc: "LightGBM prediction microservice with SHAP analysis on port 8000." },
+            { name: "FastAPI (Python)", desc: "RandomForest prediction microservice with SHAP analysis on port 8000." },
             { name: "TypeScript + Tailwind", desc: "Type-safe codebase with utility-first styling and custom agro color palette." },
         ],
     },
@@ -78,7 +78,7 @@ const techStack = [
 ];
 
 const modelDetails = [
-    { label: "Model Type", value: "LightGBM (GBDT)" },
+    { label: "Model Type", value: "RandomForest (Ensemble)" },
     { label: "Classes", value: "400+ crop species" },
     { label: "Explainability", value: "Top-3 SHAP features" },
     { label: "Calibration", value: "CalibratedClassifierCV" },
@@ -98,7 +98,7 @@ export default function AboutPage() {
                             Platform Overview
                         </div>
                         <h1 className="text-4xl font-extrabold mb-3">
-                            About <span className="gradient-text">AgroIntellect AI</span>
+                            About <span className="gradient-text">NicheAtlas</span>
                         </h1>
                         <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed text-sm">
                             A production-grade agricultural intelligence platform combining machine learning, satellite sensing, real-time weather, and comprehensive historical yield data to deliver actionable crop advisory at scale.
@@ -108,7 +108,7 @@ export default function AboutPage() {
                     {/* Model Details */}
                     <div className="mb-10 p-6 rounded-2xl border border-agro-green-500/20 bg-agro-green-500/5">
                         <h2 className="font-bold text-lg mb-5 flex items-center gap-2">
-                            <Brain className="h-5 w-5 text-agro-green-400" /> LightGBM Prediction Model
+                            <Brain className="h-5 w-5 text-agro-green-400" /> RandomForest Prediction Model
                         </h2>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                             {modelDetails.map(({ label, value }) => (
@@ -167,8 +167,8 @@ export default function AboutPage() {
                                     desc: "30-day NDVI averages from Sentinel-2 or MODIS satellite imagery via GEE. Falls back to P/ET biome estimation via Open-Meteo when GEE is unavailable.",
                                 },
                                 {
-                                    title: "LightGBM Model Files",
-                                    desc: "plant_lgbm_model.joblib, plant_label_encoder.joblib, plant_to_common_mapping.joblib — pre-trained and serialized locally. Served via FastAPI microservice on port 8000.",
+                                    title: "RandomForest Model Files",
+                                    desc: "plant_recommendation_randomforest.joblib, plant_label_encoder.joblib, plant_to_common_mapping.joblib — pre-trained and serialized locally. Served via FastAPI microservice on port 8000.",
                                 },
                             ].map(({ title, desc }) => (
                                 <div key={title} className="flex gap-3 p-3 rounded-lg bg-muted/30">

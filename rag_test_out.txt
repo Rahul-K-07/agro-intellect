@@ -1,0 +1,3000 @@
+﻿python : INFO:rag.schem
+e_loader:Loaded 791 
+scheme documents from D
+:\Mainnn\agro-intellect
+\agriculture_schemes.cs
+v
+At line:1 char:1
++ python test_rag.py 
+2>&1 | Out-String | 
+Set-Content -Encoding 
+UTF8 rag ...
++ 
+~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (INFO:rag.sche   
+ me...ure_schemes.c    
+sv:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+ERROR:test:Loader 
+error: 'charmap' codec 
+can't encode character 
+'\u20b9' in position 
+47: character maps to 
+<undefined>
+Traceback (most recent 
+call last):
+  File "D:\Mainnn\agro-
+intellect\test_rag.py",
+ line 9, in <module>
+    print(f"Loaded 
+{len(docs)} documents. 
+First doc:\n{docs[0][0]
+[:200]}\nMetadata: 
+{docs[0][1]}")
+  File "C:\Users\RAHUL\
+AppData\Local\Programs\
+Python\Python310\lib\en
+codings\cp1252.py", 
+line 19, in encode
+    return codecs.charm
+ap_encode(input,self.er
+rors,encoding_table)[0]
+UnicodeEncodeError: 
+'charmap' codec can't 
+encode character 
+'\u20b9' in position 
+47: character maps to 
+<undefined>
+DEBUG:chromadb.config:S
+tarting component 
+System
+DEBUG:chromadb.config:S
+tarting component 
+Posthog
+INFO:sentence_transform
+ers.SentenceTransformer
+:Use pytorch 
+device_name: cpu
+INFO:sentence_transform
+ers.SentenceTransformer
+:Load pretrained 
+SentenceTransformer: 
+all-MiniLM-L6-v2
+DEBUG:httpcore.connecti
+on:connect_tcp.started 
+host='huggingface.co' 
+port=443 
+local_address=None 
+timeout=10 
+socket_options=None
+DEBUG:httpcore.connecti
+on:connect_tcp.complete
+ return_value=<httpcore
+._backends.sync.SyncStr
+eam object at 
+0x000001E78D6EA650>
+DEBUG:httpcore.connecti
+on:start_tls.started ss
+l_context=<ssl.SSLConte
+xt object at 
+0x000001E78D6D6C40> ser
+ver_hostname='huggingfa
+ce.co' timeout=10
+DEBUG:httpcore.connecti
+on:start_tls.complete r
+eturn_value=<httpcore._
+backends.sync.SyncStrea
+m object at 
+0x000001E78D6EA830>
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 307, 
+b'Temporary Redirect', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'282'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:53 
+GMT'), (b'Location', b'
+/api/resolve-cache/mode
+ls/sentence-transformer
+s/all-MiniLM-L6-v2/c974
+5ed1d9f207416be6d2e6f8d
+e32d1f16199bf/modules.j
+son?%2Fsentence-transfo
+rmers%2Fall-MiniLM-L6-v
+2%2Fresolve%2Fmain%2Fmo
+dules.json=&etag=%22952
+a9b81c0bfd99800fabf352f
+69c7ccd46c5e43%22'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb35-6af4e4930a
+f838826113cfbf;21d56975
+-67b5-4837-907a-c41fc79
+11423'), 
+(b'RateLimit', b'"resol
+vers";r=2999;t=279'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"resol
+vers";q=3000;w=300'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', b'Origin, 
+Accept'), (b'Access-Con
+trol-Expose-Headers', b
+'X-Repo-Commit,X-Reques
+t-Id,X-Error-Code,X-Err
+or-Message,X-Total-Coun
+t,ETag,Link,Accept-Rang
+es,Content-Range,X-Link
+ed-Size,X-Linked-ETag,X
+-Xet-Hash'), 
+(b'X-Repo-Commit', b'c9
+745ed1d9f207416be6d2e6f
+8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'module
+s.json; filename="modul
+es.json";'), (b'Content
+-Security-Policy', 
+b"default-src 'none'; 
+sandbox"), 
+(b'X-Linked-ETag', b'"9
+52a9b81c0bfd99800fabf35
+2f69c7ccd46c5e43"'), 
+(b'X-Cache', b'Miss 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'BkwO
+jJRWzWB58gs3H4AyXKpx_ml
+m4FLXsCPO_Bo_94psqK2Ck2
+sNvg==')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/sentence-
+transformers/all-MiniLM
+-L6-v2/resolve/main/mod
+ules.json "HTTP/1.1 
+307 Temporary Redirect"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 200, 
+b'OK', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'349'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Wed, 25 
+Jun 2025 12:44:05 
+GMT'), (b'ETag', b'"952
+a9b81c0bfd99800fabf352f
+69c7ccd46c5e43"'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), 
+(b'X-Request-Id', b'Roo
+t=1-685bef15-3a41c56b36
+1ead6a272da73f;7aacc6df
+-fba0-4384-a475-015feea
+7167e'), (b'Access-Cont
+rol-Allow-Origin', b'ht
+tps://huggingface.co'),
+ (b'Access-Control-Expo
+se-Headers', b'X-Repo-C
+ommit,X-Request-Id,X-Er
+ror-Code,X-Error-Messag
+e,X-Total-Count,ETag,Li
+nk,Accept-Ranges,Conten
+t-Range,X-Linked-Size,X
+-Linked-ETag,X-Xet-Hash
+'), (b'X-Repo-Commit', 
+b'c9745ed1d9f207416be6d
+2e6f8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'module
+s.json; filename="modul
+es.json";'), (b'Content
+-Security-Policy', 
+b"default-src 'none'; 
+sandbox"), (b'Vary', 
+b'Origin'), 
+(b'X-Cache', b'Hit 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'1Wae
+7gv9oHTPK37Q8hRPslt-SeN
+FnFMRCAJ3xolgwqGYLmdcfr
+yOOw=='), (b'Age', 
+b'22875168')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/api/resol
+ve-cache/models/sentenc
+e-transformers/all-Mini
+LM-L6-v2/c9745ed1d9f207
+416be6d2e6f8de32d1f1619
+9bf/modules.json 
+"HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 307, 
+b'Temporary Redirect', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'324'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:54 
+GMT'), (b'Location', b'
+/api/resolve-cache/mode
+ls/sentence-transformer
+s/all-MiniLM-L6-v2/c974
+5ed1d9f207416be6d2e6f8d
+e32d1f16199bf/config_se
+ntence_transformers.jso
+n?%2Fsentence-transform
+ers%2Fall-MiniLM-L6-v2%
+2Fresolve%2Fmain%2Fconf
+ig_sentence_transformer
+s.json=&etag=%22fd1b291
+129c607e5d49799f87cb219
+b27f98acdf%22'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb36-58a8becf54
+e9b5c2786c5a83;c6c4e9a2
+-b2e7-4cee-93ed-ffd8591
+4ba19'), 
+(b'RateLimit', b'"resol
+vers";r=2998;t=278'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"resol
+vers";q=3000;w=300'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', b'Origin, 
+Accept'), (b'Access-Con
+trol-Expose-Headers', b
+'X-Repo-Commit,X-Reques
+t-Id,X-Error-Code,X-Err
+or-Message,X-Total-Coun
+t,ETag,Link,Accept-Rang
+es,Content-Range,X-Link
+ed-Size,X-Linked-ETag,X
+-Xet-Hash'), 
+(b'X-Repo-Commit', b'c9
+745ed1d9f207416be6d2e6f
+8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'config
+_sentence_transformers.
+json; filename="config_
+sentence_transformers.j
+son";'), (b'Content-Sec
+urity-Policy', 
+b"default-src 'none'; 
+sandbox"), 
+(b'X-Linked-ETag', b'"f
+d1b291129c607e5d49799f8
+7cb219b27f98acdf"'), 
+(b'X-Cache', b'Miss 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'5Ztp
+pQm3o5tGbbLIwAaCt823k3k
+jF54cLVOhUHXsWJX9tUOvW6
+Xovg==')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/sentence-
+transformers/all-MiniLM
+-L6-v2/resolve/main/con
+fig_sentence_transforme
+rs.json "HTTP/1.1 307 
+Temporary Redirect"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 200, 
+b'OK', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'116'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Wed, 25 
+Jun 2025 12:44:05 
+GMT'), (b'ETag', b'"fd1
+b291129c607e5d49799f87c
+b219b27f98acdf"'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), 
+(b'X-Request-Id', b'Roo
+t=1-685bef15-7864690f3d
+a382eb0b96b456;93c0be06
+-a75d-4ee0-b04b-c6fa6de
+473e1'), (b'Access-Cont
+rol-Allow-Origin', b'ht
+tps://huggingface.co'),
+ (b'Access-Control-Expo
+se-Headers', b'X-Repo-C
+ommit,X-Request-Id,X-Er
+ror-Code,X-Error-Messag
+e,X-Total-Count,ETag,Li
+nk,Accept-Ranges,Conten
+t-Range,X-Linked-Size,X
+-Linked-ETag,X-Xet-Hash
+'), (b'X-Repo-Commit', 
+b'c9745ed1d9f207416be6d
+2e6f8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'config
+_sentence_transformers.
+json; filename="config_
+sentence_transformers.j
+son";'), (b'Content-Sec
+urity-Policy', 
+b"default-src 'none'; 
+sandbox"), (b'Vary', 
+b'Origin'), 
+(b'X-Cache', b'Hit 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'hdmm
+__uwoxHwRYM9fCbmVwk0_yk
+KZA3uCqXPuRFcX6Zt47nqbR
+oUgQ=='), (b'Age', 
+b'22875169')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/api/resol
+ve-cache/models/sentenc
+e-transformers/all-Mini
+LM-L6-v2/c9745ed1d9f207
+416be6d2e6f8de32d1f1619
+9bf/config_sentence_tra
+nsformers.json 
+"HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 307, 
+b'Temporary Redirect', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'324'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:54 
+GMT'), (b'Location', b'
+/api/resolve-cache/mode
+ls/sentence-transformer
+s/all-MiniLM-L6-v2/c974
+5ed1d9f207416be6d2e6f8d
+e32d1f16199bf/config_se
+ntence_transformers.jso
+n?%2Fsentence-transform
+ers%2Fall-MiniLM-L6-v2%
+2Fresolve%2Fmain%2Fconf
+ig_sentence_transformer
+s.json=&etag=%22fd1b291
+129c607e5d49799f87cb219
+b27f98acdf%22'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb36-4f2a72550d
+24167a6dff9872;ba072e14
+-7283-4aa9-a90d-457ccc8
+7a4e3'), 
+(b'RateLimit', b'"resol
+vers";r=2997;t=278'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"resol
+vers";q=3000;w=300'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', b'Origin, 
+Accept'), (b'Access-Con
+trol-Expose-Headers', b
+'X-Repo-Commit,X-Reques
+t-Id,X-Error-Code,X-Err
+or-Message,X-Total-Coun
+t,ETag,Link,Accept-Rang
+es,Content-Range,X-Link
+ed-Size,X-Linked-ETag,X
+-Xet-Hash'), 
+(b'X-Repo-Commit', b'c9
+745ed1d9f207416be6d2e6f
+8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-HF-Warning', 
+b'unauthenticated; 
+Warning: You are 
+sending 
+unauthenticated 
+requests to the HF 
+Hub. Please set a 
+HF_TOKEN to enable 
+higher rate limits and 
+faster downloads.'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'config
+_sentence_transformers.
+json; filename="config_
+sentence_transformers.j
+son";'), (b'Content-Sec
+urity-Policy', 
+b"default-src 'none'; 
+sandbox"), 
+(b'X-Linked-ETag', b'"f
+d1b291129c607e5d49799f8
+7cb219b27f98acdf"'), 
+(b'X-Cache', b'Miss 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'-nmZ
+ou19ibmrsC1DUARacOlWawz
+eHsqrAKZgvKJFR3EPPtAkMB
+H79A==')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/sentence-
+transformers/all-MiniLM
+-L6-v2/resolve/main/con
+fig_sentence_transforme
+rs.json "HTTP/1.1 307 
+Temporary Redirect"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+Warning: You are 
+sending 
+unauthenticated 
+requests to the HF 
+Hub. Please set a 
+HF_TOKEN to enable 
+higher rate limits and 
+faster downloads.
+WARNING:huggingface_hub
+.utils._http:Warning: 
+You are sending 
+unauthenticated 
+requests to the HF 
+Hub. Please set a 
+HF_TOKEN to enable 
+higher rate limits and 
+faster downloads.
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 200, 
+b'OK', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'116'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Wed, 25 
+Jun 2025 12:44:05 
+GMT'), (b'ETag', b'"fd1
+b291129c607e5d49799f87c
+b219b27f98acdf"'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), 
+(b'X-Request-Id', b'Roo
+t=1-685bef15-7864690f3d
+a382eb0b96b456;93c0be06
+-a75d-4ee0-b04b-c6fa6de
+473e1'), (b'Access-Cont
+rol-Allow-Origin', b'ht
+tps://huggingface.co'),
+ (b'Access-Control-Expo
+se-Headers', b'X-Repo-C
+ommit,X-Request-Id,X-Er
+ror-Code,X-Error-Messag
+e,X-Total-Count,ETag,Li
+nk,Accept-Ranges,Conten
+t-Range,X-Linked-Size,X
+-Linked-ETag,X-Xet-Hash
+'), (b'X-Repo-Commit', 
+b'c9745ed1d9f207416be6d
+2e6f8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'config
+_sentence_transformers.
+json; filename="config_
+sentence_transformers.j
+son";'), (b'Content-Sec
+urity-Policy', 
+b"default-src 'none'; 
+sandbox"), (b'Vary', 
+b'Origin'), 
+(b'X-Cache', b'Hit 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'H6lK
+TyhaSXBIDR192P2AHvNyTaK
+Oe6GP8Z_DWdrJg_27HAEiyX
+qX4w=='), (b'Age', 
+b'22875169')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/api/resol
+ve-cache/models/sentenc
+e-transformers/all-Mini
+LM-L6-v2/c9745ed1d9f207
+416be6d2e6f8de32d1f1619
+9bf/config_sentence_tra
+nsformers.json 
+"HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 307, 
+b'Temporary Redirect', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'276'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:54 
+GMT'), (b'Location', b'
+/api/resolve-cache/mode
+ls/sentence-transformer
+s/all-MiniLM-L6-v2/c974
+5ed1d9f207416be6d2e6f8d
+e32d1f16199bf/README.md
+?%2Fsentence-transforme
+rs%2Fall-MiniLM-L6-v2%2
+Fresolve%2Fmain%2FREADM
+E.md=&etag=%2258d4a9a45
+664eb9e12de9549c548c09b
+6134c17f%22'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb36-6aad94f60f
+f0abef4eded156;9369c648
+-7f34-4859-af91-f1972ad
+d3a7d'), 
+(b'RateLimit', b'"resol
+vers";r=2996;t=278'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"resol
+vers";q=3000;w=300'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', b'Origin, 
+Accept'), (b'Access-Con
+trol-Expose-Headers', b
+'X-Repo-Commit,X-Reques
+t-Id,X-Error-Code,X-Err
+or-Message,X-Total-Coun
+t,ETag,Link,Accept-Rang
+es,Content-Range,X-Link
+ed-Size,X-Linked-ETag,X
+-Xet-Hash'), 
+(b'X-Repo-Commit', b'c9
+745ed1d9f207416be6d2e6f
+8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'README
+.md; filename="README.m
+d";'), (b'Content-Secur
+ity-Policy', 
+b"default-src 'none'; 
+sandbox"), 
+(b'X-Linked-ETag', b'"5
+8d4a9a45664eb9e12de9549
+c548c09b6134c17f"'), 
+(b'X-Cache', b'Miss 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'QzTF
+mYZNlEE3KwMD5-dHBiGJfH5
+x_WRdKDtdKUPzIU56vCFxuu
+iACw==')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/sentence-
+transformers/all-MiniLM
+-L6-v2/resolve/main/REA
+DME.md "HTTP/1.1 307 
+Temporary Redirect"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 200, 
+b'OK', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'10454'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Wed, 25 
+Jun 2025 12:44:05 
+GMT'), (b'ETag', b'"58d
+4a9a45664eb9e12de9549c5
+48c09b6134c17f"'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), 
+(b'X-Request-Id', b'Roo
+t=1-685bef15-5184967d56
+e8e4fc62644cc6;66eece55
+-b81e-4130-8adf-e8c9e4e
+c5fb7'), (b'Access-Cont
+rol-Allow-Origin', b'ht
+tps://huggingface.co'),
+ (b'Access-Control-Expo
+se-Headers', b'X-Repo-C
+ommit,X-Request-Id,X-Er
+ror-Code,X-Error-Messag
+e,X-Total-Count,ETag,Li
+nk,Accept-Ranges,Conten
+t-Range,X-Linked-Size,X
+-Linked-ETag,X-Xet-Hash
+'), (b'X-Repo-Commit', 
+b'c9745ed1d9f207416be6d
+2e6f8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'README
+.md; filename="README.m
+d";'), (b'Content-Secur
+ity-Policy', 
+b"default-src 'none'; 
+sandbox"), (b'Vary', 
+b'Origin'), 
+(b'X-Cache', b'Hit 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'5nRr
+h8k55PmH2yE7Tp9sbJFrPfn
+hzKY5pmI1YAk1YaGu4otGH7
+XiNg=='), (b'Age', 
+b'22875168')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/api/resol
+ve-cache/models/sentenc
+e-transformers/all-Mini
+LM-L6-v2/c9745ed1d9f207
+416be6d2e6f8de32d1f1619
+9bf/README.md 
+"HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 307, 
+b'Temporary Redirect', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'282'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:54 
+GMT'), (b'Location', b'
+/api/resolve-cache/mode
+ls/sentence-transformer
+s/all-MiniLM-L6-v2/c974
+5ed1d9f207416be6d2e6f8d
+e32d1f16199bf/modules.j
+son?%2Fsentence-transfo
+rmers%2Fall-MiniLM-L6-v
+2%2Fresolve%2Fmain%2Fmo
+dules.json=&etag=%22952
+a9b81c0bfd99800fabf352f
+69c7ccd46c5e43%22'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb36-07d75f831d
+b429fc15210312;2e13c2e4
+-5d9b-426f-80e2-359a0fc
+bb779'), 
+(b'RateLimit', b'"resol
+vers";r=2995;t=278'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"resol
+vers";q=3000;w=300'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', b'Origin, 
+Accept'), (b'Access-Con
+trol-Expose-Headers', b
+'X-Repo-Commit,X-Reques
+t-Id,X-Error-Code,X-Err
+or-Message,X-Total-Coun
+t,ETag,Link,Accept-Rang
+es,Content-Range,X-Link
+ed-Size,X-Linked-ETag,X
+-Xet-Hash'), 
+(b'X-Repo-Commit', b'c9
+745ed1d9f207416be6d2e6f
+8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'module
+s.json; filename="modul
+es.json";'), (b'Content
+-Security-Policy', 
+b"default-src 'none'; 
+sandbox"), 
+(b'X-Linked-ETag', b'"9
+52a9b81c0bfd99800fabf35
+2f69c7ccd46c5e43"'), 
+(b'X-Cache', b'Miss 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'Z2YP
+BcTXNmOp2zn92_q1aASekYi
+uuHFLfnTp1T9PYSjWHVdAMf
+fGtg==')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/sentence-
+transformers/all-MiniLM
+-L6-v2/resolve/main/mod
+ules.json "HTTP/1.1 
+307 Temporary Redirect"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 200, 
+b'OK', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'349'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Wed, 25 
+Jun 2025 12:44:05 
+GMT'), (b'ETag', b'"952
+a9b81c0bfd99800fabf352f
+69c7ccd46c5e43"'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), 
+(b'X-Request-Id', b'Roo
+t=1-685bef15-3a41c56b36
+1ead6a272da73f;7aacc6df
+-fba0-4384-a475-015feea
+7167e'), (b'Access-Cont
+rol-Allow-Origin', b'ht
+tps://huggingface.co'),
+ (b'Access-Control-Expo
+se-Headers', b'X-Repo-C
+ommit,X-Request-Id,X-Er
+ror-Code,X-Error-Messag
+e,X-Total-Count,ETag,Li
+nk,Accept-Ranges,Conten
+t-Range,X-Linked-Size,X
+-Linked-ETag,X-Xet-Hash
+'), (b'X-Repo-Commit', 
+b'c9745ed1d9f207416be6d
+2e6f8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'module
+s.json; filename="modul
+es.json";'), (b'Content
+-Security-Policy', 
+b"default-src 'none'; 
+sandbox"), (b'Vary', 
+b'Origin'), 
+(b'X-Cache', b'Hit 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'Wnv9
+T8FtNjzH0TOUyGPNu7N04RP
+W6lVtdTqfo4e0tnfmgXqM9L
+egvg=='), (b'Age', 
+b'22875169')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/api/resol
+ve-cache/models/sentenc
+e-transformers/all-Mini
+LM-L6-v2/c9745ed1d9f207
+416be6d2e6f8de32d1f1619
+9bf/modules.json 
+"HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 307, 
+b'Temporary Redirect', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'308'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:55 
+GMT'), (b'Location', b'
+/api/resolve-cache/mode
+ls/sentence-transformer
+s/all-MiniLM-L6-v2/c974
+5ed1d9f207416be6d2e6f8d
+e32d1f16199bf/sentence_
+bert_config.json?%2Fsen
+tence-transformers%2Fal
+l-MiniLM-L6-v2%2Fresolv
+e%2Fmain%2Fsentence_ber
+t_config.json=&etag=%22
+59d594003bf59880a884c57
+4bf88ef7555bb0202%22'),
+ (b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb37-0e5f7bac04
+2fecd0161365ee;8081728f
+-72aa-44f0-a479-71f6399
+81ac3'), 
+(b'RateLimit', b'"resol
+vers";r=2994;t=277'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"resol
+vers";q=3000;w=300'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', b'Origin, 
+Accept'), (b'Access-Con
+trol-Expose-Headers', b
+'X-Repo-Commit,X-Reques
+t-Id,X-Error-Code,X-Err
+or-Message,X-Total-Coun
+t,ETag,Link,Accept-Rang
+es,Content-Range,X-Link
+ed-Size,X-Linked-ETag,X
+-Xet-Hash'), 
+(b'X-Repo-Commit', b'c9
+745ed1d9f207416be6d2e6f
+8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-HF-Warning', 
+b'unauthenticated; 
+Warning: You are 
+sending 
+unauthenticated 
+requests to the HF 
+Hub. Please set a 
+HF_TOKEN to enable 
+higher rate limits and 
+faster downloads.'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'senten
+ce_bert_config.json; fi
+lename="sentence_bert_c
+onfig.json";'), (b'Cont
+ent-Security-Policy', 
+b"default-src 'none'; 
+sandbox"), 
+(b'X-Linked-ETag', b'"5
+9d594003bf59880a884c574
+bf88ef7555bb0202"'), 
+(b'X-Cache', b'Miss 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'rqXB
+fgAPlxCR75TV_K3Dz_d9z3V
+FxprItV-grNvD56MYyEQ0M-
+Dqdw==')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/sentence-
+transformers/all-MiniLM
+-L6-v2/resolve/main/sen
+tence_bert_config.json 
+"HTTP/1.1 307 
+Temporary Redirect"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 200, 
+b'OK', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'53'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Wed, 25 
+Jun 2025 12:44:05 
+GMT'), (b'ETag', b'"59d
+594003bf59880a884c574bf
+88ef7555bb0202"'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), 
+(b'X-Request-Id', b'Roo
+t=1-685bef15-2701de4372
+ec3f6452acff77;8258d7bf
+-b341-479f-9ebc-d68d67f
+e1bab'), (b'Access-Cont
+rol-Allow-Origin', b'ht
+tps://huggingface.co'),
+ (b'Access-Control-Expo
+se-Headers', b'X-Repo-C
+ommit,X-Request-Id,X-Er
+ror-Code,X-Error-Messag
+e,X-Total-Count,ETag,Li
+nk,Accept-Ranges,Conten
+t-Range,X-Linked-Size,X
+-Linked-ETag,X-Xet-Hash
+'), (b'X-Repo-Commit', 
+b'c9745ed1d9f207416be6d
+2e6f8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'senten
+ce_bert_config.json; fi
+lename="sentence_bert_c
+onfig.json";'), (b'Cont
+ent-Security-Policy', 
+b"default-src 'none'; 
+sandbox"), (b'Vary', 
+b'Origin'), 
+(b'X-Cache', b'Hit 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'diUO
+TG7oHrY6S1LEuD1p4tBI1LK
+ZCR4FyojkEmvmjRBudaQuSX
+iI8A=='), (b'Age', 
+b'22875169')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/api/resol
+ve-cache/models/sentenc
+e-transformers/all-Mini
+LM-L6-v2/c9745ed1d9f207
+416be6d2e6f8de32d1f1619
+9bf/sentence_bert_confi
+g.json "HTTP/1.1 200 
+OK"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 404, 
+b'Not Found', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'15'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:55 
+GMT'), (b'ETag', b'W/"f
+-mY2VvLxuxB7KhsoOdQTlMT
+ccuAQ"'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb37-4c74a9d85e
+3b896129f439ca;def257b7
+-a975-4cdb-a81a-29e3619
+7e635'), 
+(b'RateLimit', b'"resol
+vers";r=2993;t=277'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"resol
+vers";q=3000;w=300'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', 
+b'Origin'), (b'Access-C
+ontrol-Expose-Headers',
+ b'X-Repo-Commit,X-Requ
+est-Id,X-Error-Code,X-E
+rror-Message,X-Total-Co
+unt,ETag,Link,Accept-Ra
+nges,Content-Range,X-Li
+nked-Size,X-Linked-ETag
+,X-Xet-Hash'), 
+(b'X-Repo-Commit', b'c9
+745ed1d9f207416be6d2e6f
+8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'MISS'), 
+(b'X-Error-Code', 
+b'EntryNotFound'), 
+(b'X-Error-Message', 
+b'Entry not found'), 
+(b'X-Cache', b'Error 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'pJXV
+R6EfgeK8a9A031p4N9ADLgR
+DE3JnePHfe68vIxst6DUDhD
+CZyQ==')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/sentence-
+transformers/all-MiniLM
+-L6-v2/resolve/main/ada
+pter_config.json 
+"HTTP/1.1 404 Not 
+Found"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 307, 
+b'Temporary Redirect', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'280'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:55 
+GMT'), (b'Location', b'
+/api/resolve-cache/mode
+ls/sentence-transformer
+s/all-MiniLM-L6-v2/c974
+5ed1d9f207416be6d2e6f8d
+e32d1f16199bf/config.js
+on?%2Fsentence-transfor
+mers%2Fall-MiniLM-L6-v2
+%2Fresolve%2Fmain%2Fcon
+fig.json=&etag=%2272b98
+7fd805cfa2b58c4c8c952b2
+74a11bfd5a00%22'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb37-12105e3f63
+814e6125b9e83d;630526c2
+-8776-4c8d-99b6-37ee885
+d7742'), 
+(b'RateLimit', b'"resol
+vers";r=2992;t=277'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"resol
+vers";q=3000;w=300'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', b'Origin, 
+Accept'), (b'Access-Con
+trol-Expose-Headers', b
+'X-Repo-Commit,X-Reques
+t-Id,X-Error-Code,X-Err
+or-Message,X-Total-Coun
+t,ETag,Link,Accept-Rang
+es,Content-Range,X-Link
+ed-Size,X-Linked-ETag,X
+-Xet-Hash'), 
+(b'X-Repo-Commit', b'c9
+745ed1d9f207416be6d2e6f
+8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'config
+.json; filename="config
+.json";'), (b'Content-S
+ecurity-Policy', 
+b"default-src 'none'; 
+sandbox"), 
+(b'X-Linked-ETag', b'"7
+2b987fd805cfa2b58c4c8c9
+52b274a11bfd5a00"'), 
+(b'X-Cache', b'Miss 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'w-5q
+5V3qB1skarikpbJjeYTUOoa
+Z2JO0nmxYSkN9JUoeJkrmx7
+8l1w==')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/sentence-
+transformers/all-MiniLM
+-L6-v2/resolve/main/con
+fig.json "HTTP/1.1 307 
+Temporary Redirect"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 200, 
+b'OK', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'612'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Wed, 25 
+Jun 2025 12:44:05 
+GMT'), (b'ETag', b'"72b
+987fd805cfa2b58c4c8c952
+b274a11bfd5a00"'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), 
+(b'X-Request-Id', b'Roo
+t=1-685bef15-44382a4339
+31bf8172aeeb73;c01c1905
+-bd11-4637-bdee-ea355b3
+6590c'), (b'Access-Cont
+rol-Allow-Origin', b'ht
+tps://huggingface.co'),
+ (b'Access-Control-Expo
+se-Headers', b'X-Repo-C
+ommit,X-Request-Id,X-Er
+ror-Code,X-Error-Messag
+e,X-Total-Count,ETag,Li
+nk,Accept-Ranges,Conten
+t-Range,X-Linked-Size,X
+-Linked-ETag,X-Xet-Hash
+'), (b'X-Repo-Commit', 
+b'c9745ed1d9f207416be6d
+2e6f8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'config
+.json; filename="config
+.json";'), (b'Content-S
+ecurity-Policy', 
+b"default-src 'none'; 
+sandbox"), (b'Vary', 
+b'Origin'), 
+(b'X-Cache', b'Hit 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'jVT2
+kgOkpc7DJiRc40t1_oDujWV
+8y1Xini1xnjVAXmSCP-A_ES
+yM6A=='), (b'Age', 
+b'22875169')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/api/resol
+ve-cache/models/sentenc
+e-transformers/all-Mini
+LM-L6-v2/c9745ed1d9f207
+416be6d2e6f8de32d1f1619
+9bf/config.json 
+"HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+
+Existing collections: ['agriculture_schemes']
+
+Loading weights:   0%| 
+         | 0/103 
+[00:00<?, ?it/s]
+Loading weights: 
+100%|##########| 
+103/103 [00:00<00:00, 
+7085.90it/s]
+[1mBertModel LOAD 
+REPORT[0m from: senten
+ce-transformers/all-Min
+iLM-L6-v2
+Key                    
+ | Status     |  | 
+-----------------------
+-+------------+--+-
+embeddings.position_ids
+ | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can 
+be ignored when 
+loading from different 
+task/architecture; not 
+ok if you expect 
+identical arch.[0m
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 307, 
+b'Temporary Redirect', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'280'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:55 
+GMT'), (b'Location', b'
+/api/resolve-cache/mode
+ls/sentence-transformer
+s/all-MiniLM-L6-v2/c974
+5ed1d9f207416be6d2e6f8d
+e32d1f16199bf/config.js
+on?%2Fsentence-transfor
+mers%2Fall-MiniLM-L6-v2
+%2Fresolve%2Fmain%2Fcon
+fig.json=&etag=%2272b98
+7fd805cfa2b58c4c8c952b2
+74a11bfd5a00%22'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb37-136754c931
+6945953849a99e;64d5b686
+-4836-4f9d-8358-696d182
+1e9cc'), 
+(b'RateLimit', b'"resol
+vers";r=2991;t=277'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"resol
+vers";q=3000;w=300'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', b'Origin, 
+Accept'), (b'Access-Con
+trol-Expose-Headers', b
+'X-Repo-Commit,X-Reques
+t-Id,X-Error-Code,X-Err
+or-Message,X-Total-Coun
+t,ETag,Link,Accept-Rang
+es,Content-Range,X-Link
+ed-Size,X-Linked-ETag,X
+-Xet-Hash'), 
+(b'X-Repo-Commit', b'c9
+745ed1d9f207416be6d2e6f
+8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-HF-Warning', 
+b'unauthenticated; 
+Warning: You are 
+sending 
+unauthenticated 
+requests to the HF 
+Hub. Please set a 
+HF_TOKEN to enable 
+higher rate limits and 
+faster downloads.'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'config
+.json; filename="config
+.json";'), (b'Content-S
+ecurity-Policy', 
+b"default-src 'none'; 
+sandbox"), 
+(b'X-Linked-ETag', b'"7
+2b987fd805cfa2b58c4c8c9
+52b274a11bfd5a00"'), 
+(b'X-Cache', b'Miss 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'bYZL
+4ygvusgvAUROVahdG1zCVnm
+KQJyAtVVRX3a5NeWb-PLJQ8
+5fvA==')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/sentence-
+transformers/all-MiniLM
+-L6-v2/resolve/main/con
+fig.json "HTTP/1.1 307 
+Temporary Redirect"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 200, 
+b'OK', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'612'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Wed, 25 
+Jun 2025 12:44:05 
+GMT'), (b'ETag', b'"72b
+987fd805cfa2b58c4c8c952
+b274a11bfd5a00"'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), 
+(b'X-Request-Id', b'Roo
+t=1-685bef15-44382a4339
+31bf8172aeeb73;c01c1905
+-bd11-4637-bdee-ea355b3
+6590c'), (b'Access-Cont
+rol-Allow-Origin', b'ht
+tps://huggingface.co'),
+ (b'Access-Control-Expo
+se-Headers', b'X-Repo-C
+ommit,X-Request-Id,X-Er
+ror-Code,X-Error-Messag
+e,X-Total-Count,ETag,Li
+nk,Accept-Ranges,Conten
+t-Range,X-Linked-Size,X
+-Linked-ETag,X-Xet-Hash
+'), (b'X-Repo-Commit', 
+b'c9745ed1d9f207416be6d
+2e6f8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'config
+.json; filename="config
+.json";'), (b'Content-S
+ecurity-Policy', 
+b"default-src 'none'; 
+sandbox"), (b'Vary', 
+b'Origin'), 
+(b'X-Cache', b'Hit 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'cQvb
+Mu0KZG9yWqD-OzjIqYt4Ck1
+6kkOIM-VEa6hk1St_NL-uJO
+NeVA=='), (b'Age', 
+b'22875170')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/api/resol
+ve-cache/models/sentenc
+e-transformers/all-Mini
+LM-L6-v2/c9745ed1d9f207
+416be6d2e6f8de32d1f1619
+9bf/config.json 
+"HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 307, 
+b'Temporary Redirect', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'300'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:56 
+GMT'), (b'Location', b'
+/api/resolve-cache/mode
+ls/sentence-transformer
+s/all-MiniLM-L6-v2/c974
+5ed1d9f207416be6d2e6f8d
+e32d1f16199bf/tokenizer
+_config.json?%2Fsentenc
+e-transformers%2Fall-Mi
+niLM-L6-v2%2Fresolve%2F
+main%2Ftokenizer_config
+.json=&etag=%22c79f2b6a
+0cea6f4b564fed1938984ba
+ce9d30ff0%22'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb38-7ab6c74d51
+5166054007eb9f;8f82a13e
+-78b7-4a2e-bb45-ec4279b
+708b2'), 
+(b'RateLimit', b'"resol
+vers";r=2990;t=276'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"resol
+vers";q=3000;w=300'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', b'Origin, 
+Accept'), (b'Access-Con
+trol-Expose-Headers', b
+'X-Repo-Commit,X-Reques
+t-Id,X-Error-Code,X-Err
+or-Message,X-Total-Coun
+t,ETag,Link,Accept-Rang
+es,Content-Range,X-Link
+ed-Size,X-Linked-ETag,X
+-Xet-Hash'), 
+(b'X-Repo-Commit', b'c9
+745ed1d9f207416be6d2e6f
+8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'tokeni
+zer_config.json; filena
+me="tokenizer_config.js
+on";'), (b'Content-Secu
+rity-Policy', 
+b"default-src 'none'; 
+sandbox"), 
+(b'X-Linked-ETag', b'"c
+79f2b6a0cea6f4b564fed19
+38984bace9d30ff0"'), 
+(b'X-Cache', b'Miss 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'9pri
+Fp6akbVwNPJPMKpmxbTk5HK
+YjpMplzbI0xtuRXoDhI8BZa
+nDDw==')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/sentence-
+transformers/all-MiniLM
+-L6-v2/resolve/main/tok
+enizer_config.json 
+"HTTP/1.1 307 
+Temporary Redirect"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 200, 
+b'OK', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'350'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Wed, 25 
+Jun 2025 12:44:05 
+GMT'), (b'ETag', b'"c79
+f2b6a0cea6f4b564fed1938
+984bace9d30ff0"'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), 
+(b'X-Request-Id', b'Roo
+t=1-685bef15-05e517ef5d
+0488e37748befc;ed839547
+-75ff-4cdf-b1d9-e67a5cb
+33f50'), (b'Access-Cont
+rol-Allow-Origin', b'ht
+tps://huggingface.co'),
+ (b'Access-Control-Expo
+se-Headers', b'X-Repo-C
+ommit,X-Request-Id,X-Er
+ror-Code,X-Error-Messag
+e,X-Total-Count,ETag,Li
+nk,Accept-Ranges,Conten
+t-Range,X-Linked-Size,X
+-Linked-ETag,X-Xet-Hash
+'), (b'X-Repo-Commit', 
+b'c9745ed1d9f207416be6d
+2e6f8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'tokeni
+zer_config.json; filena
+me="tokenizer_config.js
+on";'), (b'Content-Secu
+rity-Policy', 
+b"default-src 'none'; 
+sandbox"), (b'Vary', 
+b'Origin'), 
+(b'X-Cache', b'Hit 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'RBmR
+GviJbkLYLmG-OKIRD819piP
+LJ_YLUY778bDchMds2Li5AD
+yj2w=='), (b'Age', 
+b'22875171')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/api/resol
+ve-cache/models/sentenc
+e-transformers/all-Mini
+LM-L6-v2/c9745ed1d9f207
+416be6d2e6f8de32d1f1619
+9bf/tokenizer_config.js
+on "HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'GET']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'GET']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'GET']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 404, 
+b'Not Found', 
+[(b'Content-Type', 
+b'application/json; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'64'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:56 
+GMT'), (b'ETag', b'W/"4
+0-09f9IAqP13xarAhQxFS2W
+8rvRkM"'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb38-01e35ddb0d
+2da88c3ffa1d8a;a15de553
+-c403-49af-837f-7c232e8
+2c02e'), 
+(b'RateLimit', 
+b'"api";r=499;t=276'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"api";
+q=500;w=300'), (b'cross
+-origin-opener-policy',
+ b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', 
+b'Origin'), (b'Access-C
+ontrol-Expose-Headers',
+ b'X-Repo-Commit,X-Requ
+est-Id,X-Error-Code,X-E
+rror-Message,X-Total-Co
+unt,ETag,Link,Accept-Ra
+nges,Content-Range,X-Li
+nked-Size,X-Linked-ETag
+,X-Xet-Hash'), 
+(b'X-Error-Code', 
+b'EntryNotFound'), 
+(b'X-Error-Message', b'
+additional_chat_templat
+es does not exist on 
+"main"'), (b'X-Cache', 
+b'Error from 
+cloudfront'), (b'Via', 
+b'1.1 3620992f0d04887ef
+03ad2dfdc7f209a.cloudfr
+ont.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'bkXJ
+hvR20UMBM-IOQKhqZ8HZQJw
+T9OTDChnbJ-S9MasyUBJwC6
+sGPw==')])
+INFO:httpx:HTTP 
+Request: GET https://hu
+ggingface.co/api/models
+/sentence-transformers/
+all-MiniLM-L6-v2/tree/m
+ain/additional_chat_tem
+plates?recursive=false&
+expand=false "HTTP/1.1 
+404 Not Found"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'GET']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'GET']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'GET']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'GET']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 200, 
+b'OK', 
+[(b'Content-Type', 
+b'application/json; 
+charset=utf-8'), 
+(b'Transfer-Encoding', 
+b'chunked'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:56 
+GMT'), (b'Access-Contro
+l-Expose-Headers', b'X-
+Repo-Commit,X-Request-I
+d,X-Error-Code,X-Error-
+Message,X-Total-Count,E
+Tag,Link,Accept-Ranges,
+Content-Range,X-Linked-
+Size,X-Linked-ETag,X-Xe
+t-Hash'), 
+(b'content-encoding', 
+b'gzip'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb38-4028fdd21f
+147a072931b27d;48ed2d79
+-fcc2-4b47-89d5-7e18183
+a9248'), 
+(b'RateLimit', 
+b'"api";r=498;t=276'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"api";
+q=500;w=300'), (b'cross
+-origin-opener-policy',
+ b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', 
+b'Origin'), (b'vary', 
+b'accept-encoding'), 
+(b'ETag', b'W/"1941-m0C
+qwCT0eLaAYulV6LKBoBypnn
+s"'), (b'X-Cache', 
+b'Miss from 
+cloudfront'), (b'Via', 
+b'1.1 3620992f0d04887ef
+03ad2dfdc7f209a.cloudfr
+ont.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'Qx8q
+zx6q_vd8tdaqVVV9kY5j3ZQ
+v8BNzm0L38zcA4CdXA2b91N
+AKyA==')])
+INFO:httpx:HTTP 
+Request: GET https://hu
+ggingface.co/api/models
+/sentence-transformers/
+all-MiniLM-L6-v2/tree/m
+ain?recursive=true&expa
+nd=false "HTTP/1.1 200 
+OK"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'GET']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 307, 
+b'Temporary Redirect', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'304'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:56 
+GMT'), (b'Location', b'
+/api/resolve-cache/mode
+ls/sentence-transformer
+s/all-MiniLM-L6-v2/c974
+5ed1d9f207416be6d2e6f8d
+e32d1f16199bf/1_Pooling
+%2Fconfig.json?%2Fsente
+nce-transformers%2Fall-
+MiniLM-L6-v2%2Fresolve%
+2Fmain%2F1_Pooling%2Fco
+nfig.json=&etag=%22d151
+4c3162bbe87b343f565fadc
+62e6c06f04f03%22'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb38-3601640262
+cea2844f18d5f5;53ee46b6
+-a48a-425e-bc4c-42f7def
+81636'), 
+(b'RateLimit', b'"resol
+vers";r=2989;t=276'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"resol
+vers";q=3000;w=300'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', b'Origin, 
+Accept'), (b'Access-Con
+trol-Expose-Headers', b
+'X-Repo-Commit,X-Reques
+t-Id,X-Error-Code,X-Err
+or-Message,X-Total-Coun
+t,ETag,Link,Accept-Rang
+es,Content-Range,X-Link
+ed-Size,X-Linked-ETag,X
+-Xet-Hash'), 
+(b'X-Repo-Commit', b'c9
+745ed1d9f207416be6d2e6f
+8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), 
+(b'X-HF-Warning', 
+b'unauthenticated; 
+Warning: You are 
+sending 
+unauthenticated 
+requests to the HF 
+Hub. Please set a 
+HF_TOKEN to enable 
+higher rate limits and 
+faster downloads.'), 
+(b'X-Hub-Cache', 
+b'HIT'), (b'Content-Dis
+position', b'inline; fi
+lename*=UTF-8\'\'config
+.json; filename="config
+.json";'), (b'Content-S
+ecurity-Policy', 
+b"default-src 'none'; 
+sandbox"), 
+(b'X-Linked-ETag', b'"d
+1514c3162bbe87b343f565f
+adc62e6c06f04f03"'), 
+(b'X-Cache', b'Miss 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'5NYa
+gyL505JY0jfVfX7Ua6lHYVF
+GCyHICm6fsH3fVnQZZ4oWP_
+sCaw==')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/sentence-
+transformers/all-MiniLM
+-L6-v2/resolve/main/1_P
+ooling/config.json 
+"HTTP/1.1 307 
+Temporary Redirect"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 200, 
+b'OK', 
+[(b'Content-Type', 
+b'text/plain; 
+charset=utf-8'), 
+(b'Content-Length', 
+b'190'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Mon, 18 
+Aug 2025 04:37:11 
+GMT'), (b'ETag', b'"d15
+14c3162bbe87b343f565fad
+c62e6c06f04f03"'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), (
+b'cross-origin-opener-p
+olicy', 
+b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), 
+(b'X-Request-Id', b'Roo
+t=1-68a2adf7-4d7e790973
+42d93a4134b829;2f881d9e
+-e68d-4662-b2f6-33a4aab
+ad755'), (b'Access-Cont
+rol-Allow-Origin', b'ht
+tps://huggingface.co'),
+ (b'Access-Control-Expo
+se-Headers', b'X-Repo-C
+ommit,X-Request-Id,X-Er
+ror-Code,X-Error-Messag
+e,X-Total-Count,ETag,Li
+nk,Accept-Ranges,Conten
+t-Range,X-Linked-Size,X
+-Linked-ETag,X-Xet-Hash
+'), (b'Set-Cookie', 
+b'token=; Path=/; 
+Expires=Thu, 01 Jan 
+1970 00:00:00 GMT; 
+Secure; 
+SameSite=None'), 
+(b'Set-Cookie', 
+b'token=; 
+Domain=huggingface.co; 
+Path=/; Expires=Thu, 
+01 Jan 1970 00:00:00 
+GMT; Secure; 
+SameSite=Lax'), 
+(b'X-Repo-Commit', b'c9
+745ed1d9f207416be6d2e6f
+8de32d1f16199bf'), 
+(b'Accept-Ranges', 
+b'bytes'), (b'Content-D
+isposition', b'inline; 
+filename*=UTF-8\'\'conf
+ig.json; filename="conf
+ig.json";'), (b'Content
+-Security-Policy', 
+b"default-src 'none'; 
+sandbox"), (b'Vary', 
+b'Origin'), 
+(b'X-Cache', b'Hit 
+from cloudfront'), 
+(b'Via', b'1.1 3620992f
+0d04887ef03ad2dfdc7f209
+a.cloudfront.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'jxL4
+kH4u_c05ivBXD0i_ZSO2Q0X
+6S8S90OyIR0KlCgYZbSCYgA
+xa3A=='), (b'Age', 
+b'18238786')])
+INFO:httpx:HTTP 
+Request: HEAD https://h
+uggingface.co/api/resol
+ve-cache/models/sentenc
+e-transformers/all-Mini
+LM-L6-v2/c9745ed1d9f207
+416be6d2e6f8de32d1f1619
+9bf/1_Pooling%2Fconfig.
+json "HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'HEAD']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+DEBUG:httpcore.http11:s
+end_request_headers.sta
+rted request=<Request 
+[b'GET']>
+DEBUG:httpcore.http11:s
+end_request_headers.com
+plete
+DEBUG:httpcore.http11:s
+end_request_body.starte
+d request=<Request 
+[b'GET']>
+DEBUG:httpcore.http11:s
+end_request_body.comple
+te
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.started 
+request=<Request 
+[b'GET']>
+DEBUG:httpcore.http11:r
+eceive_response_headers
+.complete return_value=
+(b'HTTP/1.1', 200, 
+b'OK', 
+[(b'Content-Type', 
+b'application/json; 
+charset=utf-8'), 
+(b'Transfer-Encoding', 
+b'chunked'), 
+(b'Connection', 
+b'keep-alive'), 
+(b'Date', b'Tue, 17 
+Mar 2026 06:56:57 
+GMT'), (b'Access-Contro
+l-Expose-Headers', b'X-
+Repo-Commit,X-Request-I
+d,X-Error-Code,X-Error-
+Message,X-Total-Count,E
+Tag,Link,Accept-Ranges,
+Content-Range,X-Linked-
+Size,X-Linked-ETag,X-Xe
+t-Hash'), 
+(b'content-encoding', 
+b'gzip'), 
+(b'X-Powered-By', 
+b'huggingface-moon'), 
+(b'X-Request-Id', b'Roo
+t=1-69b8fb39-04a33a7b02
+25a86131f7b74a;031b1eaf
+-0f60-4a28-90e8-ad3a96e
+2f717'), 
+(b'RateLimit', 
+b'"api";r=497;t=275'), 
+(b'RateLimit-Policy', 
+b'"fixed window";"api";
+q=500;w=300'), (b'cross
+-origin-opener-policy',
+ b'same-origin'), 
+(b'Referrer-Policy', b'
+strict-origin-when-cros
+s-origin'), (b'Access-C
+ontrol-Max-Age', 
+b'86400'), (b'Access-Co
+ntrol-Allow-Origin', b'
+https://huggingface.co'
+), (b'Vary', 
+b'Origin'), (b'vary', 
+b'accept-encoding'), 
+(b'ETag', b'W/"1b00-mkR
+3GEvpMih1tX4XlLu8ZGNaOV
+Q"'), (b'X-Cache', 
+b'Miss from 
+cloudfront'), (b'Via', 
+b'1.1 3620992f0d04887ef
+03ad2dfdc7f209a.cloudfr
+ont.net 
+(CloudFront)'), 
+(b'X-Amz-Cf-Pop', 
+b'MAA51-P2'), 
+(b'X-Amz-Cf-Id', b'SfYU
+LScj0NQIzUVgUDz2eFYi7ON
+mZ6vecyD9T2LbXb-TBHCIsQ
+BPeg==')])
+INFO:httpx:HTTP 
+Request: GET https://hu
+ggingface.co/api/models
+/sentence-transformers/
+all-MiniLM-L6-v2 
+"HTTP/1.1 200 OK"
+DEBUG:httpcore.http11:r
+eceive_response_body.st
+arted request=<Request 
+[b'GET']>
+DEBUG:httpcore.http11:r
+eceive_response_body.co
+mplete
+DEBUG:httpcore.http11:r
+esponse_closed.started
+DEBUG:httpcore.http11:r
+esponse_closed.complete
+ERROR:test:Embedding 
+error: SentenceTransfor
+mer.encode() has been 
+called with additional 
+keyword arguments that 
+this model does not 
+use: 
+['convert_to_list']. 
+As per SentenceTransfor
+mer.get_model_kwargs(),
+ this model does not 
+accept any additional 
+keyword arguments.
+Traceback (most recent 
+call last):
+  File "D:\Mainnn\agro-
+intellect\test_rag.py",
+ line 26, in <module>
+    emb = 
+model.encode(["test 
+farming"], 
+convert_to_list=True)
+  File "C:\Users\RAHUL\
+AppData\Local\Programs\
+Python\Python310\lib\si
+te-packages\torch\utils
+\_contextlib.py", line 
+124, in 
+decorate_context
+    return func(*args, 
+**kwargs)
+  File "C:\Users\RAHUL\
+AppData\Local\Programs\
+Python\Python310\lib\si
+te-packages\sentence_tr
+ansformers\SentenceTran
+sformer.py", line 
+1001, in encode
+    raise ValueError(
+ValueError: SentenceTra
+nsformer.encode() has 
+been called with 
+additional keyword 
+arguments that this 
+model does not use: 
+['convert_to_list']. 
+As per SentenceTransfor
+mer.get_model_kwargs(),
+ this model does not 
+accept any additional 
+keyword arguments.
+DEBUG:httpcore.connecti
+on:close.started
+DEBUG:httpcore.connecti
+on:close.complete
+

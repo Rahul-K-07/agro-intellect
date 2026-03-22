@@ -12,17 +12,17 @@ const inter = Inter({
 
 export const metadata: Metadata = {
     title: {
-        default: "AgroIntellect AI – Smart Crop Intelligence Platform",
-        template: "%s | AgroIntellect AI",
+        default: "NicheAtlas – Smart Crop Intelligence Platform",
+        template: "%s | NicheAtlas",
     },
     description:
-        "AI-powered agricultural intelligence platform combining LightGBM crop prediction, satellite NDVI data, weather analytics, and historical yield analysis for Kerala and India.",
+        "AI-powered agricultural intelligence platform combining RandomForest crop prediction, satellite NDVI data, weather analytics, and historical yield analysis for Kerala and India.",
     keywords: [
         "crop prediction",
         "agricultural AI",
         "Kerala agriculture",
         "NDVI",
-        "LightGBM",
+        "RandomForest",
         "crop yield analysis",
     ],
 };

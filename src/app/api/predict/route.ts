@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-        // Proxy to Python FastAPI service
+        // Proxy to Python FastAPI service (TabNet – ~1.4 MB, fast & lightweight)
         const res = await fetch(`${PYTHON_SERVICE_URL}/predict`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -67,8 +67,10 @@ export async function POST(req: NextRequest) {
                 ndvi,
                 elevation,
                 solar_radiation: solarRadiation,
+                ph: 6.5,   // default; extend PredictRequest if a pH field is added to the form
             }),
-            signal: AbortSignal.timeout(10000),
+            // 15 s – TabNet model is tiny (~1.4 MB), predictions are near-instant.
+            signal: AbortSignal.timeout(15000),
         });
 
         if (!res.ok) throw new Error("Python service error");
@@ -88,7 +90,7 @@ export async function POST(req: NextRequest) {
             predictions: mockPredictions,
             source: "fallback",
             message:
-                "Python prediction service unavailable. Showing rule-based estimates. Start predict_server.py for AI predictions.",
+                "TabNet prediction service unavailable. Showing rule-based estimates. Start predict_server.py for AI predictions.",
         });
     }
 }

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const SOIL_TYPES = ["Loamy", "Sandy loam", "Clay", "Red loam", "Alluvial", "Black cotton", "Laterite", "Sandy"];
 const LAND_COVER_TYPES = ["Agriculture", "Forest", "Shrubland", "Grassland", "Wetland", "Urban", "Barren"];
-const SEASONS = ["Kharif", "Rabi", "Zaid", "Whole Year", "Perennial"];
+const SEASONS = ["Kharif", "Rabi", "Zaid", "Whole Year"];
 
 interface WeatherData {
     temperature: number;
