@@ -203,9 +203,10 @@ def _call_ollama_chat_json(system_msg: str, user_msg: str, max_tokens: int = 450
         ],
         "options": {
             "num_predict":    max_tokens,
-            "temperature":    0.15,
-            "top_p":          0.85,
-            "repeat_penalty": 1.1,
+            "temperature":    0.1,
+            "top_p":          0.80,
+            "repeat_penalty": 1.15,
+            "stop": ["\n\nUser:", "\n\n###", "\n\nNote:", "Response:\n", "\n\nExplanation:"],
         },
     }
     response = requests.post(
@@ -569,8 +570,88 @@ _FALLBACK_ELIGIBILITY = ["Registered applicant"]
 _FALLBACK_STEPS       = ["Visit official department portal", "Submit application"]
 
 
+
+def _extract_string_from_value(v: object, depth: int = 0) -> str:
+    """
+    Recursively extract a human-readable string from any JSON value.
+    Used when an LLM returns nested objects/lists inside array fields.
+    """
+    if depth > 4:
+        return ""  # safety ceiling
+    if isinstance(v, str):
+        return v.strip()
+    if isinstance(v, (int, float, bool)):
+        return str(v)
+    if isinstance(v, list):
+        parts = [_extract_string_from_value(x, depth + 1) for x in v]
+        return ", ".join(p for p in parts if p)
+    if isinstance(v, dict):
+        # Priority: well-known semantic keys first
+        for key in ("name", "title", "criteria", "step", "document", "item",
+                    "text", "value", "label", "description", "requirement"):
+            if key in v and isinstance(v[key], str) and v[key].strip():
+                # Also append sub-keys for richer output
+                sub = v[key].strip()
+                extras = []
+                for k2, v2 in v.items():
+                    if k2 != key and isinstance(v2, str) and v2.strip():
+                        extras.append(v2.strip())
+                if extras:
+                    return sub + " – " + "; ".join(extras[:2])
+                return sub
+        # No semantic key: join all non-empty string values
+        parts = []
+        for k, val2 in v.items():
+            if k in ("id", "index"):
+                continue
+            s = _extract_string_from_value(val2, depth + 1)
+            if s:
+                parts.append(s)
+        if parts:
+            return "; ".join(parts)
+        # Last resort: readable key names
+        return "; ".join(
+            k.replace("_", " ").title()
+            for k in v.keys()
+            if k not in ("id", "index")
+        )
+    return ""
+
+
+def _flatten_str_list(val: object) -> list:
+    """
+    Normalise an LLM array field to a flat List[str].
+
+    Handles every TinyLlama failure mode:
+      • List[str]           → passthrough
+      • List[List[str]]     → flatten one level
+      • List[Dict]          → deep-extract readable string from each dict
+      • Dict (not list)     → extract key names as items
+      • Any deep nesting    → recursive extraction via _extract_string_from_value
+    """
+    if isinstance(val, dict):
+        # Top-level dict: use key names as items
+        return [
+            k.replace("_", " ").title()
+            for k in val.keys()
+            if k not in ("id", "index")
+        ]
+    if not isinstance(val, list):
+        return []
+    result: list = []
+    for item in val:
+        if item is None:
+            continue
+        s = _extract_string_from_value(item)
+        if s:
+            result.append(s)
+    return result
+
+
 def _apply_array_defaults(parsed: Dict) -> Dict:
-    """Ensure no field in the assistant response is an empty array."""
+    """Ensure no field in the assistant response is empty or a list-of-lists."""
+    for key in ("eligibility", "documents", "steps"):
+        parsed[key] = _flatten_str_list(parsed.get(key, []))
     if not parsed.get("eligibility"):
         parsed["eligibility"] = _FALLBACK_ELIGIBILITY
     if not parsed.get("documents"):
@@ -578,6 +659,7 @@ def _apply_array_defaults(parsed: Dict) -> Dict:
     if not parsed.get("steps"):
         parsed["steps"]       = _FALLBACK_STEPS
     return parsed
+
 
 
 def _extract_json_from_text(text: str) -> Optional[Dict]:
@@ -772,11 +854,15 @@ def scheme_assistant_chat(
 
     system_msg = (
         "You are a JSON-only API for Indian government agriculture schemes. "
-        "You ALWAYS respond with valid JSON and NOTHING else — no explanation, "
-        "no markdown, no extra text. "
-        "Required keys: summary, eligibility, documents, steps, apply_link. "
-        "eligibility, documents, steps must be arrays with at least 2 items each. "
-        "Leave apply_link as empty string if unknown."
+        "Start your response immediately with '{' — no preamble, no 'Response:', no markdown fences. "
+        "Output ONLY a single valid JSON object. "
+        "Required keys: summary (string), eligibility (array of strings), "
+        "documents (array of strings), steps (array of strings), apply_link (string). "
+        "CRITICAL: Every item in eligibility, documents, and steps MUST be a plain string. "
+        "NEVER use objects or dicts inside those arrays. "
+        "BAD example — NEVER do this: \"eligibility\":[{\"name\":\"Farmer\",\"income\":\"low\"}] "
+        "GOOD example: \"eligibility\":[\"Small and marginal farmers\",\"Valid Aadhaar required\"] "
+        "Minimum 2 plain string items per array. Leave apply_link empty string if unknown."
     )
 
     user_msg = (
@@ -788,17 +874,32 @@ def scheme_assistant_chat(
     if mem_text:
         user_msg += f"Context:\n{mem_text}\n"
     if few_shot_block and few_shot_block != "(none)":
-        user_msg += f"\nSimilar scheme examples (learn the pattern):\n{few_shot_block}\n"
+        user_msg += f"\nReference examples (follow this EXACT format):\n{few_shot_block}\n"
     user_msg += (
-        '\nRespond with ONLY this JSON (fill realistic values):\n'
-        '{"summary":"...","eligibility":["...","..."],'
-        '"documents":["...","..."],"steps":["...","..."],"apply_link":""}'
+        '\nOutput ONLY this JSON (arrays must contain plain strings, not objects):\n'
+        '{"summary":"One sentence scheme summary.",'
+        '"eligibility":["Plain string condition one.","Plain string condition two."],'
+        '"documents":["Aadhaar Card","Land Records","Bank Passbook"],'
+        '"steps":["First step.","Second step.","Third step."],'
+        '"apply_link":""}'
     )
 
     def _parse_and_normalise(raw: str) -> Optional[Dict]:
         if not raw:
             return None
         parsed = _extract_json_from_text(raw)
+        # Unwrap if TinyLlama returned a JSON array instead of an object
+        if isinstance(parsed, list):
+            _EXPECTED = {"summary", "eligibility", "documents", "steps"}
+            for item in parsed:
+                if isinstance(item, dict) and _EXPECTED & item.keys():
+                    parsed = item
+                    logger.warning(
+                        "_parse_and_normalise: unwrapped List response, took first matching dict"
+                    )
+                    break
+            else:
+                parsed = None  # no usable dict found in the list
         if parsed and isinstance(parsed, dict):
             result = {
                 "summary":     parsed.get("summary", ""),

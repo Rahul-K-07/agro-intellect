@@ -743,13 +743,19 @@ async def schemes_assistant(req: SchemeAssistantRequest):
     Returns structured JSON: summary, eligibility, documents, steps, apply_link
     """
     try:
-        from rag.generator import scheme_assistant_chat
+        from rag.generator import scheme_assistant_chat, _flatten_str_list
         result = scheme_assistant_chat(
             scheme_name=req.scheme_name,
             description=req.description,
             user_query=req.user_query,
             chat_memory=req.chat_memory or [],
         )
+        # Safety: ensure all array fields are flat List[str] before Pydantic validation
+        # Handles List[List[str]], List[Dict], or any other nested structure TinyLlama produces
+        for _key in ("eligibility", "documents", "steps"):
+            _val = result.get(_key, [])
+            if not (isinstance(_val, list) and all(isinstance(x, str) for x in _val)):
+                result[_key] = _flatten_str_list(_val)
         return SchemeAssistantResponse(**result)
     except Exception as exc:
         logger.error(f"Scheme assistant error: {exc}")

@@ -31,7 +31,7 @@ function ChartSkeleton() {
 const TABS = [
     { id: "india", label: "India Production", icon: BarChart2 },
     { id: "kerala", label: "Kerala Intelligence", icon: Leaf },
-    { id: "risk", label: "Risk Indicator", icon: Activity },
+    { id: "risk", label: "Crop Impact Simulator", icon: Activity },
 ];
 
 export default function AnalysisClient() {
