@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { Loader2, MapPin, Thermometer, Droplets, CloudRain, Leaf, AlertCircle } from "lucide-react";
+import { Loader2, MapPin, Thermometer, Droplets, CloudRain, Leaf, AlertCircle, Sun, FlaskConical } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const SOIL_TYPES = ["Loamy", "Sandy loam", "Clay", "Red loam", "Alluvial", "Black cotton", "Laterite", "Sandy"];
@@ -28,6 +28,9 @@ interface FormState {
     useManualNdvi: boolean;
     manualNdvi: string;
     elevation: string;
+    ph: string;
+    useManualSolar: boolean;
+    manualSolar: string;
 }
 
 interface PredictFormProps {
@@ -51,12 +54,17 @@ export default function PredictForm({ onResults, isLoading, setIsLoading }: Pred
         useManualNdvi: false,
         manualNdvi: "0.65",
         elevation: "300",
+        ph: "6.5",
+        useManualSolar: false,
+        manualSolar: "5.0",
     });
 
     const [weatherFetched, setWeatherFetched] = useState<WeatherData | null>(null);
     const [ndviFetched, setNdviFetched] = useState<number | null>(null);
+    const [solarFetched, setSolarFetched] = useState<number | null>(null);
     const [fetchingWeather, setFetchingWeather] = useState(false);
     const [fetchingNdvi, setFetchingNdvi] = useState(false);
+    const [fetchingSolar, setFetchingSolar] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
     const update = (key: keyof FormState, value: string | boolean) =>
@@ -78,6 +86,15 @@ export default function PredictForm({ onResults, isLoading, setIsLoading }: Pred
                 humidity: data.weather.humidity,
                 precipitation: data.weather.precipitation * 10 || 100,
             });
+            // Sync resolved coordinates back so NDVI / solar / elevation
+            // fetches use the actual location, not the stale defaults.
+            if (data.location?.lat != null && data.location?.lon != null) {
+                setForm((p) => ({
+                    ...p,
+                    lat: String(data.location.lat),
+                    lon: String(data.location.lon),
+                }));
+            }
         } catch {
             setError("Weather fetch failed. Use manual override.");
             update("useManualWeather", true);
@@ -102,6 +119,36 @@ export default function PredictForm({ onResults, isLoading, setIsLoading }: Pred
         }
     }, [form.lat, form.lon]);
 
+    const fetchSolar = useCallback(async () => {
+        setFetchingSolar(true);
+        setError(null);
+        try {
+            // NASA POWER has ~5-day lag; use 7 days ago to guarantee data
+            const d = new Date();
+            d.setDate(d.getDate() - 7);
+            const date = d.toISOString().slice(0, 10).replace(/-/g, "");
+            const lat = parseFloat(form.lat);
+            const lon = parseFloat(form.lon);
+            if (isNaN(lat) || isNaN(lon)) throw new Error("Invalid coordinates");
+            const url =
+                `https://power.larc.nasa.gov/api/temporal/daily/point` +
+                `?parameters=ALLSKY_SFC_SW_DWN&community=AG` +
+                `&longitude=${lon}&latitude=${lat}` +
+                `&start=${date}&end=${date}&format=JSON`;
+            const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+            const data = await res.json();
+            const val = data?.properties?.parameter?.ALLSKY_SFC_SW_DWN?.[date];
+            if (val == null || val === -999 || isNaN(Number(val)))
+                throw new Error("No valid solar data returned");
+            setSolarFetched(parseFloat(Number(val).toFixed(2)));
+        } catch {
+            setError("Solar radiation fetch failed. Please enter manually.");
+            update("useManualSolar", true);
+        } finally {
+            setFetchingSolar(false);
+        }
+    }, [form.lat, form.lon]);
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setError(null);
@@ -111,6 +158,10 @@ export default function PredictForm({ onResults, isLoading, setIsLoading }: Pred
         const humidity = form.useManualWeather ? parseFloat(form.manualHumidity) : (weatherFetched?.humidity || parseFloat(form.manualHumidity));
         const rainfall = form.useManualWeather ? parseFloat(form.manualRainfall) : (weatherFetched?.precipitation || parseFloat(form.manualRainfall));
         const ndvi = form.useManualNdvi ? parseFloat(form.manualNdvi) : (ndviFetched || parseFloat(form.manualNdvi));
+        const solarRadiation = form.useManualSolar
+            ? parseFloat(form.manualSolar)
+            : (solarFetched ?? parseFloat(form.manualSolar));
+        const ph = parseFloat(form.ph);
 
         try {
             const res = await fetch("/api/predict", {
@@ -127,6 +178,8 @@ export default function PredictForm({ onResults, isLoading, setIsLoading }: Pred
                     lat: parseFloat(form.lat),
                     lon: parseFloat(form.lon),
                     elevation: parseFloat(form.elevation),
+                    solarRadiation,
+                    ph,
                 }),
             });
             const data = await res.json();
@@ -190,6 +243,21 @@ export default function PredictForm({ onResults, isLoading, setIsLoading }: Pred
                             onChange={(e) => update("elevation", e.target.value)}
                             className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:ring-2 focus:ring-agro-green-500/30 outline-none"
                         />
+                    </div>
+                    <div>
+                        <label className="text-xs font-medium text-muted-foreground mb-1.5 block flex items-center gap-1">
+                            <FlaskConical className="h-3 w-3 text-agro-green-400" /> Soil pH
+                        </label>
+                        <input
+                            type="number"
+                            min="0"
+                            max="14"
+                            step="0.1"
+                            value={form.ph}
+                            onChange={(e) => update("ph", e.target.value)}
+                            className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:ring-2 focus:ring-agro-green-500/30 outline-none"
+                        />
+                        <p className="text-[10px] text-muted-foreground mt-1">Range 0–14 · neutral = 7.0</p>
                     </div>
                 </div>
             </div>
@@ -337,6 +405,63 @@ export default function PredictForm({ onResults, isLoading, setIsLoading }: Pred
                             </button>
                         ))}
                     </div>
+                </div>
+            </div>
+
+            {/* Solar Radiation */}
+            <div className="p-5 rounded-xl border border-border bg-card space-y-3">
+                <div className="flex items-center justify-between">
+                    <h3 className="font-semibold text-sm flex items-center gap-2">
+                        <Sun className="h-4 w-4 text-agro-green-400" /> Solar Radiation
+                    </h3>
+                    <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                            type="checkbox"
+                            checked={form.useManualSolar}
+                            onChange={(e) => update("useManualSolar", e.target.checked)}
+                            className="rounded"
+                        />
+                        <span className="text-xs text-muted-foreground">Enter manually</span>
+                    </label>
+                </div>
+
+                {/* Fetch button — visible when not in manual mode */}
+                {!form.useManualSolar && (
+                    <div className="flex items-center gap-3">
+                        <button
+                            type="button"
+                            onClick={fetchSolar}
+                            disabled={fetchingSolar}
+                            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-agro-green-500/10 hover:bg-agro-green-500/20 text-agro-green-400 text-xs font-medium transition-colors disabled:opacity-50"
+                        >
+                            {fetchingSolar ? <Loader2 className="h-3 w-3 animate-spin" /> : <Sun className="h-3 w-3" />}
+                            Fetch Solar (NASA POWER)
+                        </button>
+                        {solarFetched !== null && (
+                            <span className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-yellow-500/10 text-yellow-400 text-xs">
+                                <Sun className="h-3 w-3" /> {solarFetched} kWh/m²/day
+                            </span>
+                        )}
+                    </div>
+                )}
+
+                {/* Manual input — shown when manual mode is on OR after fetch fails */}
+                <div className={cn("transition-opacity", !form.useManualSolar && "opacity-50 pointer-events-none")}>
+                    <label className="text-xs font-medium text-muted-foreground mb-1 block">
+                        Enter Solar Radiation (kWh/m²/day)
+                    </label>
+                    <input
+                        type="number"
+                        min="0"
+                        max="30"
+                        step="0.1"
+                        value={form.manualSolar}
+                        onChange={(e) => update("manualSolar", e.target.value)}
+                        className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm outline-none focus:ring-2 focus:ring-agro-green-500/30"
+                    />
+                    <p className="text-[10px] text-muted-foreground mt-1">
+                        Use approximate value (e.g., 4–6 for Kerala region)
+                    </p>
                 </div>
             </div>
 

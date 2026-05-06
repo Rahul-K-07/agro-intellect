@@ -7,6 +7,15 @@ import numpy as np
 import logging
 import sys
 import os
+import warnings
+
+# Suppress XGBoost older-pickle UserWarning (cosmetic only — model still works)
+warnings.filterwarnings(
+    "ignore",
+    message=".*If you are loading a serialized model.*",
+    category=UserWarning,
+)
+
 
 # Ensure the project root is in sys.path so `services` package is importable
 _PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -44,39 +53,64 @@ try:
 except ImportError:
     logger.warning("torch not found – skipping CPU patch")
 
-try:
-    _saved = joblib.load(f"{MODEL_DIR}/plant_recommendation_randomforest.joblib")
-    # The training script may save a dict {'model': clf, 'label_encoder': le, ...}
-    # or the classifier directly. Handle both.
-    if isinstance(_saved, dict):
-        model         = _saved.get("model")
-        label_encoder = _saved.get("label_encoder")
-        common_name_map = _saved.get("common_name_map", {})
-    else:
-        model = _saved
-        label_encoder = None
-        common_name_map = {}
+# Model priority:
+#   1. TabNet-CPU   (~2.3 MB)   ← primary    — tiny, 417 classes, fast inference
+#   2. XGBoost      (~96.9 MB)  ← secondary  — gradient boosting, high accuracy
+#   3. TabNet       (~1.4 MB)   ← fallback   — alternate TabNet variant
+#   4. RandomForest (~175 MB)   ← last resort
+_MODEL_CANDIDATES = [
+    ("plant_recommendation_xgboost.joblib",     "XGBoost"),
+    ("plant_recommendation_tabnet_cpu.joblib",  "TabNet-CPU"),
+    
+    ("plant_recommendation_tabnet.joblib",      "TabNet"),
+    ("plant_recommendation_randomforest.joblib","RandomForest"),
+]
 
-    # Fall back to separate label-encoder / mapping files if not bundled.
-    if label_encoder is None:
-        try:
-            label_encoder = joblib.load(f"{MODEL_DIR}/plant_label_encoder.joblib")
-        except Exception:
-            pass
-    if not common_name_map:
-        try:
-            common_name_map = joblib.load(f"{MODEL_DIR}/plant_to_common_mapping.joblib")
-        except Exception:
+
+model = None
+label_encoder = None
+common_name_map = {}
+
+for _candidate_file, _candidate_name in _MODEL_CANDIDATES:
+    try:
+        _saved = joblib.load(f"{MODEL_DIR}/{_candidate_file}")
+        if isinstance(_saved, dict):
+            model           = _saved.get("model")
+            # XGBoost bundles use 'target_encoder'; others use 'label_encoder'
+            label_encoder   = (
+                _saved.get("label_encoder")
+                or _saved.get("target_encoder")
+            )
+            common_name_map = _saved.get("common_name_map", {})
+        else:
+            model           = _saved
+            label_encoder   = None
             common_name_map = {}
 
-    logger.info(f"✅ RandomForest model loaded. Classes: {len(label_encoder.classes_) if label_encoder else 'unknown'}")
-except Exception as e:
-    logger.error(f"Failed to load RandomForest model: {e}")
-    model = None
-    label_encoder = None
-    common_name_map = {}
+        # Load separate encoder / mapping files if not bundled
+        if label_encoder is None:
+            try:
+                label_encoder = joblib.load(f"{MODEL_DIR}/plant_label_encoder.joblib")
+            except Exception:
+                pass
+        if not common_name_map:
+            try:
+                common_name_map = joblib.load(f"{MODEL_DIR}/plant_to_common_mapping.joblib")
+            except Exception:
+                common_name_map = {}
 
-# RandomForest model — no pre-warming needed.
+        logger.info(
+            f"✅ {_candidate_name} model loaded. "
+            f"Classes: {len(label_encoder.classes_) if label_encoder else 'unknown'}"
+        )
+        break  # success – stop trying further candidates
+    except Exception as _e:
+        logger.warning(f"Could not load {_candidate_name} ({_candidate_file}): {_e}")
+
+if model is None:
+    logger.error("❌ All model candidates failed to load. /predict will return 503.")
+
+# XGBoost / CatBoost — no pre-warming needed.
 
 
 # Feature encoding maps
@@ -201,9 +235,26 @@ async def predict(req: PredictRequest):
     # Top 10 predictions
     top_indices = np.argsort(proba)[::-1][:10]
 
+    # Safe decoder: never raises even if encoder has fewer classes than model output
+    n_classes_enc = len(label_encoder.classes_) if label_encoder is not None else 0
+
+    def _decode(idx: int) -> str:
+        """Map a model output index to a crop name, safely."""
+        if label_encoder is None:
+            return f"Crop_{idx}"
+        if idx < n_classes_enc:
+            return str(label_encoder.inverse_transform([idx])[0])
+        # Index exceeds encoder range (model has more classes than standalone encoder)
+        # Clip to last known class as best-effort, or use a placeholder
+        logger.warning(
+            "Label encoder does not have class index %d (max=%d). Using placeholder.",
+            idx, n_classes_enc - 1,
+        )
+        return f"Unknown_Crop_{idx}"
+
     results = []
     for rank, idx in enumerate(top_indices, 1):
-        sci_name = label_encoder.inverse_transform([idx])[0]
+        sci_name = _decode(int(idx))
         common = common_name_map.get(sci_name, sci_name)
         prob = float(proba[idx])
 
@@ -220,16 +271,14 @@ async def predict(req: PredictRequest):
 
 
 @app.post("/predict/ensemble", response_model=PredictResponse,
-          summary="Crop prediction using RandomForest model")
+          summary="Crop prediction using the active ensemble model")
 async def predict_ensemble(req: PredictRequest):
     """
-    Uses the RandomForest model for crop prediction in the NicheAtlas suite.
-
-    Returns the same response schema as ``POST /predict`` for drop-in compatibility,
-    with ``source`` set to ``"randomforest"``.
+    Uses the active model (XGBoost → TabNet → RandomForest cascade) for crop
+    prediction. Returns the same response schema as ``POST /predict``.
     """
     if model is None or label_encoder is None:
-        raise HTTPException(status_code=503, detail="RandomForest model not loaded")
+        raise HTTPException(status_code=503, detail="Prediction model not loaded")
 
     req_dict = req.dict()
     features = build_features(req_dict)
@@ -238,9 +287,17 @@ async def predict_ensemble(req: PredictRequest):
     proba = model.predict_proba(X)[0]
     top_indices = np.argsort(proba)[::-1][:10]
 
+    n_enc = len(label_encoder.classes_)
+
+    def _safe_decode(idx: int) -> str:
+        if idx < n_enc:
+            return str(label_encoder.inverse_transform([idx])[0])
+        logger.warning("Ensemble: index %d out of encoder range (max %d)", idx, n_enc - 1)
+        return f"Unknown_Crop_{idx}"
+
     results = []
     for rank, idx in enumerate(top_indices, 1):
-        sci_name = label_encoder.inverse_transform([idx])[0]
+        sci_name = _safe_decode(int(idx))
         common = common_name_map.get(sci_name, sci_name)
         prob = float(proba[idx])
         results.append(CropResult(
@@ -597,6 +654,105 @@ async def schemes_explain(req: SchemeExplainRequest):
         return {"explanation": explanation, "scheme_name": req.name}
     except Exception as exc:
         logger.error(f"Scheme explain error: {exc}")
+        raise HTTPException(status_code=500, detail=str(exc))
+
+
+# ─── /crops/describe ─────────────────────────────────────────────────────────
+
+class CropDescribeRequest(BaseModel):
+    """Request body for the /crops/describe endpoint (Kerala Intelligence tab)."""
+    scientific_name: str
+    common_name: str = ""
+    growth_form: str = ""
+    stress_tolerance: str = ""
+    season: str = ""
+    soil_type: str = ""
+    rainfall: str = ""
+    ndvi: str = ""
+    land_cover: str = ""
+    is_vegetable: bool = False
+    is_fruit: bool = False
+    is_medicinal: bool = False
+    is_commercial: bool = False
+
+
+@app.post("/crops/describe", summary="AI crop description grounded in dataset facts")
+async def crops_describe(req: CropDescribeRequest):
+    """
+    Generate a short, grounded 2-3 sentence crop description using TinyLlama.
+    All facts are sourced from the Kerala crop dataset — no hallucination.
+    Falls back to a rule-based description when Ollama is offline.
+    """
+    try:
+        from rag.generator import generate_crop_description
+        description = generate_crop_description(
+            scientific_name=req.scientific_name,
+            common_name=req.common_name,
+            growth_form=req.growth_form,
+            stress_tolerance=req.stress_tolerance,
+            season=req.season,
+            soil_type=req.soil_type,
+            rainfall=req.rainfall,
+            ndvi=req.ndvi,
+            land_cover=req.land_cover,
+            is_vegetable=req.is_vegetable,
+            is_fruit=req.is_fruit,
+            is_medicinal=req.is_medicinal,
+            is_commercial=req.is_commercial,
+        )
+        return {
+            "description": description,
+            "scientific_name": req.scientific_name,
+            "common_name": req.common_name,
+            "source": "tinyllama",
+        }
+    except Exception as exc:
+        logger.error(f"Crop describe error: {exc}")
+        raise HTTPException(status_code=500, detail=str(exc))
+
+
+# ─── /schemes/assistant ──────────────────────────────────────────────────────
+
+class SchemeAssistantRequest(BaseModel):
+    scheme_name: str
+    description: str = ""
+    user_query: str
+    chat_memory: Optional[List[Dict[str, Any]]] = []   # [{role, content}, ...]
+
+
+class SchemeAssistantResponse(BaseModel):
+    summary: str = ""
+    eligibility: List[str] = []
+    documents: List[str] = []
+    steps: List[str] = []
+    apply_link: str = ""
+
+
+@app.post("/schemes/assistant", response_model=SchemeAssistantResponse,
+          summary="Memory-aware scheme assistant (structured JSON)")
+async def schemes_assistant(req: SchemeAssistantRequest):
+    """
+    Scheme-focused chatbot with short-term memory.
+
+    Accepts:
+        scheme_name  – active scheme name
+        description  – scheme description
+        user_query   – current user message
+        chat_memory  – last 2-3 messages [{role, content}, ...]
+
+    Returns structured JSON: summary, eligibility, documents, steps, apply_link
+    """
+    try:
+        from rag.generator import scheme_assistant_chat
+        result = scheme_assistant_chat(
+            scheme_name=req.scheme_name,
+            description=req.description,
+            user_query=req.user_query,
+            chat_memory=req.chat_memory or [],
+        )
+        return SchemeAssistantResponse(**result)
+    except Exception as exc:
+        logger.error(f"Scheme assistant error: {exc}")
         raise HTTPException(status_code=500, detail=str(exc))
 
 

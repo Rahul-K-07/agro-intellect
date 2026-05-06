@@ -3,11 +3,11 @@ import joblib, numpy as np, time, os
 BASE = r'd:\Mainnn\agro-intellect'
 
 MODELS = {
-    'lightgbm': os.path.join(BASE, 'plant_lgbm_model.joblib'),
-    'xgboost':  os.path.join(BASE, 'plant_recommendation_xgboost.joblib'),
-    'catboost': os.path.join(BASE, 'plant_recommendation_catboost.joblib'),
-    'rf':       os.path.join(BASE, 'plant_recommendation_randomforest.joblib'),
-    'tabnet':   os.path.join(BASE, 'plant_recommendation_tabnet.joblib'),
+    'xgboost':    os.path.join(BASE, 'plant_recommendation_xgboost.joblib'),
+    'catboost':   os.path.join(BASE, 'plant_recommendation_catboost.joblib'),
+    'tabnet':     os.path.join(BASE, 'plant_recommendation_tabnet.joblib'),
+    'rf':         os.path.join(BASE, 'plant_recommendation_randomforest.joblib'),
+    'extratrees': os.path.join(BASE, 'plant_extratrees_model.joblib'),
 }
 
 le = joblib.load(os.path.join(BASE, 'plant_label_encoder.joblib'))

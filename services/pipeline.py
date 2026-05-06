@@ -2,7 +2,7 @@
 services/pipeline.py
 =====================
 Unified agricultural AI pipeline that chains:
-    1. Crop recommendation  (LightGBM via existing predict_server model)
+    1. Crop recommendation  (XGBoost / CatBoost via predict_server model)
     2. Fertilizer recommendation  (RandomForest, trained separately)
     3. Deal finder  (web scraping / mock)
 
@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 # ─── Helper: load crop model from predict_server context ─────────────────────
 def _predict_crop(soil_data: Dict[str, Any]) -> Optional[str]:
     """
-    Call the LightGBM crop model (loaded in predict_server.py globals)
+    Call the XGBoost / CatBoost crop model (loaded in predict_server.py globals)
     and return the top-1 recommended crop name.
 
     If the model is not loaded, returns the crop from soil_data (if provided)

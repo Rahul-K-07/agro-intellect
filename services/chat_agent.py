@@ -20,6 +20,7 @@ Public API
 
 from __future__ import annotations
 
+from curses import raw
 import json
 import logging
 import re
@@ -36,37 +37,65 @@ INTENT_GENERAL_QUERY             = "general_query"
 _OLLAMA_MODEL = "tinyllama"
 
 # ─── System prompt ────────────────────────────────────────────────────────────
-_SYSTEM_PROMPT = """
-You are NicheAtlas, an intelligent agricultural assistant.
-Your job is to analyse the user's message and respond ONLY with a valid JSON object.
+_SYSTEM_PROMPT ="""
+You are a backend API that extracts structured data.
 
-The JSON must have exactly this structure:
-{
-  "intent": "<one of the intent names below>",
-  "params": { ... }
-}
+You MUST return ONLY a valid JSON object.
+Do NOT include any explanation, text, or markdown.
+Do NOT say anything before or after JSON.
 
-Supported intents and their required params:
+STRICT FORMAT:
+{"intent":"<intent>","params":{...}}
 
-1. "crop_recommendation"
-   params: { "soil_type": str, "season": str, "temperature": float,
-              "humidity": float, "rainfall": float, "ndvi": float }
-
-2. "fertilizer_recommendation"
-   params: { "crop": str, "soil_type": str, "nitrogen": float,
-              "potassium": float, "phosphorous": float,
-              "temperature": float, "humidity": float, "moisture": float }
-
-3. "find_fertilizer_deals"
-   params: { "fertilizers": [str, ...], "location": str }
-
-4. "general_query"
-   params: { "question": str }
+Allowed intents:
+- crop_recommendation
+- fertilizer_recommendation
+- find_fertilizer_deals
+- general_query
 
 Rules:
-- If a value is not mentioned, use a sensible agricultural default.
-- For "find_fertilizer_deals", infer common fertilizers from context if not explicit.
-- Output ONLY the JSON object. No explanations, no markdown fences.
+1. ALWAYS return both "intent" and "params"
+2. ALWAYS use DOUBLE quotes
+3. NEVER include extra text
+4. If unsure → use general_query
+
+Schemas:
+
+crop_recommendation:
+{"intent":"crop_recommendation","params":{
+"soil_type":"Loamy",
+"season":"Kharif",
+"temperature":28.0,
+"humidity":70.0,
+"rainfall":1200.0,
+"ndvi":0.6
+}}
+
+fertilizer_recommendation:
+{"intent":"fertilizer_recommendation","params":{
+"crop":"Wheat",
+"soil_type":"Loamy",
+"nitrogen":20.0,
+"potassium":10.0,
+"phosphorous":15.0,
+"temperature":28.0,
+"humidity":65.0,
+"moisture":40.0
+}}
+
+find_fertilizer_deals:
+{"intent":"find_fertilizer_deals","params":{
+"fertilizers":["Urea","DAP"],
+"location":"India"
+}}
+
+general_query:
+{"intent":"general_query","params":{
+"question":"<user query>"
+}}
+
+IMPORTANT:
+Return ONLY JSON. NO explanation.
 """.strip()
 
 
@@ -112,28 +141,49 @@ def _call_ollama(user_message: str) -> str:
 
 
 # ─── JSON extraction helpers ──────────────────────────────────────────────────
-def _extract_json(text: str) -> Optional[dict]:
+#def _extract_json(text: str) -> Optional[dict]:
     """
-    Try to parse a JSON object from raw LLM output.
-    LLMs sometimes wrap JSON in markdown fences – this handles that.
-    """
+    #Try to parse a JSON object from raw LLM output.
+    #LLMs sometimes wrap JSON in markdown fences – this handles that.
+    #"""
     # Remove markdown fences if present
-    text = re.sub(r"```(?:json)?\s*", "", text).strip()
-
+    #text = re.sub(r"```(?:json)?\s*", "", text).strip()
+#
     # Try to find the first {...} block
-    match = re.search(r"\{.*\}", text, re.DOTALL)
-    if match:
-        try:
-            return json.loads(match.group())
-        except json.JSONDecodeError:
-            pass
+    #match = re.search(r"\{.*\}", text, re.DOTALL)
+    #match = re.search(r"\{[\s\S]*?\}", text)
+    #if match:
+    #    try:
+    #        return json.loads(match.group())
+    #    except json.JSONDecodeError:
+    #        pass
 
     # Final attempt on whole text
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        return None
+    #try:
+    #    return json.loads(text)
+    #except json.JSONDecodeError:
+    #    return None
+def _extract_json(text: str):
+    import json
+    import re
 
+    # Remove markdown
+    text = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+
+    # Find JSON object
+    match = re.search(r"\{[\s\S]*\}", text)
+    if match:
+        candidate = match.group()
+
+        # Fix common LLM mistakes
+        candidate = candidate.replace("'", '"')  # single → double quotes
+
+        try:
+            return json.loads(candidate)
+        except:
+            pass
+
+    return None
 
 def _rule_based_intent(user_message: str) -> dict:
     """
@@ -223,6 +273,8 @@ def extract_intent(user_message: str) -> dict:
         raw = _call_ollama(user_message)
         logger.debug("Ollama raw response: %s", raw)
         parsed = _extract_json(raw)
+        raw = _call_ollama(user_message)
+        print("\n==== RAW OLLAMA OUTPUT ====\n", raw, "\n===========================\n")
 
         if parsed and "intent" in parsed and "params" in parsed:
             logger.info("Ollama intent: %s | params: %s", parsed["intent"], parsed["params"])

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import SchemesClient from "./SchemesClient";
 
 export const metadata: Metadata = {
-    title: "Government Schemes",
+    title: "Scheme Advisor & AI Chat",
     description:
-        "Discover government agriculture schemes, subsidies, and financial support programs for farmers. AI-powered scheme search and personalized recommendations.",
+        "Discover 948+ government agriculture schemes. AI-powered search, profile-based filtering, and a memory-aware AI assistant for eligibility, documents, and application steps.",
 };
 
 export default function SchemesPage() {

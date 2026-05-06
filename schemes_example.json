@@ -1,0 +1,210 @@
+[
+  {
+    "scheme": "PM-KISAN",
+    "description": "Income support scheme for farmers.",
+    "eligibility": [
+      "Small and marginal farmers",
+      "Must own cultivable land",
+      "Valid Aadhaar linked bank account"
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Land Ownership Proof",
+      "Bank Passbook"
+    ],
+    "steps": [
+      "Visit PM-KISAN portal",
+      "Register farmer details",
+      "Upload required documents",
+      "Submit application"
+    ]
+  },
+
+  {
+    "scheme": "Kisan Credit Card",
+    "description": "Provides low-interest agricultural loans.",
+    "eligibility": [
+      "Farmer involved in crop production",
+      "Must have cultivable land",
+      "Eligible dairy and fishery farmers can apply"
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "PAN Card",
+      "Land Records",
+      "Passport Size Photo",
+      "Bank Account Details"
+    ],
+    "steps": [
+      "Visit nearby bank",
+      "Fill KCC application form",
+      "Submit land and identity documents",
+      "Loan verification and approval"
+    ]
+  },
+
+  {
+    "scheme": "PMFBY",
+    "description": "Crop insurance scheme for farmers.",
+    "eligibility": [
+      "Farmers growing notified crops",
+      "Must cultivate insured area",
+      "Loanee and non-loanee farmers eligible"
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Bank Passbook",
+      "Land Records",
+      "Crop Sowing Certificate"
+    ],
+    "steps": [
+      "Visit PMFBY portal or bank",
+      "Register crop details",
+      "Upload required documents",
+      "Pay insurance premium"
+    ]
+  },
+
+  {
+    "scheme": "Soil Health Card Scheme",
+    "description": "Provides soil testing and nutrient recommendations.",
+    "eligibility": [
+      "All farmers",
+      "Must own or cultivate farmland"
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Land Details",
+      "Mobile Number"
+    ],
+    "steps": [
+      "Submit soil sample",
+      "Soil testing conducted",
+      "Receive soil health report",
+      "Follow fertilizer recommendations"
+    ]
+  },
+
+  {
+    "scheme": "PMKSY",
+    "description": "Supports irrigation and water conservation.",
+    "eligibility": [
+      "Farmers with agricultural land",
+      "Must apply for approved irrigation systems"
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Land Ownership Proof",
+      "Bank Passbook",
+      "Irrigation Plan"
+    ],
+    "steps": [
+      "Apply through agriculture office",
+      "Submit irrigation proposal",
+      "Verification by officials",
+      "Receive subsidy approval"
+    ]
+  },
+
+  {
+    "scheme": "SMAM",
+    "description": "Subsidy for agricultural machinery.",
+    "eligibility": [
+      "Registered farmers",
+      "Must purchase approved machinery"
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Bank Details",
+      "Land Records",
+      "Machinery Quotation"
+    ],
+    "steps": [
+      "Choose approved machinery",
+      "Apply online",
+      "Upload required documents",
+      "Receive subsidy after verification"
+    ]
+  },
+
+  {
+    "scheme": "e-NAM",
+    "description": "Online agricultural trading platform.",
+    "eligibility": [
+      "Registered farmers",
+      "Must have produce for trading"
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Bank Account Details",
+      "Mobile Number"
+    ],
+    "steps": [
+      "Register on e-NAM portal",
+      "Verify farmer details",
+      "List agricultural produce",
+      "Participate in online trading"
+    ]
+  },
+
+  {
+    "scheme": "Organic Farming Assistance",
+    "description": "Support for organic farming practices.",
+    "eligibility": [
+      "Farmers adopting organic farming",
+      "Must follow organic cultivation guidelines"
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Land Proof",
+      "Organic Farming Declaration"
+    ],
+    "steps": [
+      "Register with agriculture department",
+      "Submit organic farming plan",
+      "Field verification conducted",
+      "Receive assistance benefits"
+    ]
+  },
+
+  {
+    "scheme": "Seed Distribution Scheme",
+    "description": "Provides subsidized quality seeds.",
+    "eligibility": [
+      "Registered farmers",
+      "Must cultivate approved crops"
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Land Details",
+      "Bank Passbook"
+    ],
+    "steps": [
+      "Apply at agriculture office",
+      "Select crop and seed type",
+      "Verification of eligibility",
+      "Collect subsidized seeds"
+    ]
+  },
+
+  {
+    "scheme": "Farm Mechanization Subsidy",
+    "description": "Financial support for farm equipment purchase.",
+    "eligibility": [
+      "Small and marginal farmers",
+      "Must purchase eligible machinery"
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Land Records",
+      "Bank Details",
+      "Equipment Invoice"
+    ],
+    "steps": [
+      "Apply through agriculture portal",
+      "Upload machinery invoice",
+      "Field verification",
+      "Subsidy credited to bank account"
+    ]
+  }
+]

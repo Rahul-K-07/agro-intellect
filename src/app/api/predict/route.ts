@@ -16,6 +16,7 @@ export interface PredictRequest {
     lon?: number;
     elevation?: number;
     solarRadiation?: number;
+    ph?: number;
 }
 
 export interface CropPrediction {
@@ -45,7 +46,8 @@ export async function POST(req: NextRequest) {
         rainfall,
         ndvi,
         elevation = 300,
-        solarRadiation = 5.5,
+        solarRadiation = 5.5,   // fallback only — form sends real value
+        ph = 6.5,               // fallback only — form sends real value
     } = body;
 
     if (!soilType || !season || temperature == null) {
@@ -67,7 +69,7 @@ export async function POST(req: NextRequest) {
                 ndvi,
                 elevation,
                 solar_radiation: solarRadiation,
-                ph: 6.5,   // default; extend PredictRequest if a pH field is added to the form
+                ph,
             }),
             // 15 s – TabNet model is tiny (~1.4 MB), predictions are near-instant.
             signal: AbortSignal.timeout(15000),

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 const navLinks = [
     { href: "/predict", label: "Predict", icon: Brain },
-    { href: "/schemes", label: "Schemes", icon: Building2 },
+    { href: "/schemes", label: "Scheme Advisor", icon: Building2 },
     { href: "/analysis", label: "Analysis", icon: BarChart2 },
     { href: "/kerala-map", label: "Kerala Map", icon: Map },
     { href: "/assistant", label: "Assistant", icon: Bot },

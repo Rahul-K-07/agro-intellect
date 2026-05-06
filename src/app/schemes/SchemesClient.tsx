@@ -4,7 +4,8 @@ import { useState, useRef, useEffect } from "react";
 import {
     Search, Filter, Sparkles, ExternalLink, MessageCircle,
     Send, X, Loader2, ChevronDown, Building2, MapPin,
-    Users, Wheat, BadgeCheck, BookOpen, ArrowRight, Bot
+    Users, Wheat, BadgeCheck, BookOpen, ArrowRight, Bot,
+    Maximize2, Minimize2
 } from "lucide-react";
 
 // ──────────────────────────────────────────────────────────────────────────────
@@ -24,11 +25,20 @@ interface Scheme {
     score: number;
 }
 
+interface AssistantData {
+    summary: string;
+    eligibility: string[];
+    documents: string[];
+    steps: string[];
+    apply_link: string;
+}
+
 interface ChatMessage {
     role: "user" | "assistant";
     content: string;
     sources?: string[];
     schemes?: Scheme[];
+    schemeData?: AssistantData;
     timestamp: Date;
 }
 
@@ -57,7 +67,7 @@ const SAMPLE_QUERIES = [
 // Scheme Card
 // ──────────────────────────────────────────────────────────────────────────────
 
-function SchemeCard({ scheme, onExplain }: { scheme: Scheme; onExplain: (s: Scheme) => void }) {
+function SchemeCard({ scheme, onExplain, onSelectForChat }: { scheme: Scheme; onExplain: (s: Scheme) => void; onSelectForChat?: (s: Scheme) => void }) {
     const levelColor = scheme.level === "central"
         ? "bg-blue-500/15 text-blue-300 border-blue-500/30"
         : "bg-purple-500/15 text-purple-300 border-purple-500/30";
@@ -121,7 +131,7 @@ function SchemeCard({ scheme, onExplain }: { scheme: Scheme; onExplain: (s: Sche
             )}
 
             {/* Actions */}
-            <div className="flex gap-2 mt-auto pt-1">
+            <div className="flex gap-2 mt-auto pt-1 flex-wrap">
                 <button
                     id={`explain-btn-${scheme.name.slice(0, 20).replace(/\s/g, "-")}`}
                     onClick={() => onExplain(scheme)}
@@ -131,6 +141,17 @@ function SchemeCard({ scheme, onExplain }: { scheme: Scheme; onExplain: (s: Sche
                 >
                     <Sparkles className="h-3 w-3" /> Explain ✨
                 </button>
+                {onSelectForChat && (
+                    <button
+                        id={`chat-btn-${scheme.name.slice(0, 20).replace(/\s/g, "-")}`}
+                        onClick={() => onSelectForChat(scheme)}
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium
+                                   bg-blue-500/15 text-blue-300 border border-blue-500/30
+                                   hover:bg-blue-500/25 transition-all duration-200"
+                    >
+                        <MessageCircle className="h-3 w-3" /> Ask AI
+                    </button>
+                )}
                 {scheme.official_link ? (
                     <a
                         href={scheme.official_link}
@@ -233,9 +254,296 @@ function ExplainModal({ scheme, onClose }: { scheme: Scheme | null; onClose: () 
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
-// Chatbot Panel
+// Scheme Assistant Chat (memory + structured JSON)
 // ──────────────────────────────────────────────────────────────────────────────
 
+// Quick-action default strings (Requirements 5, 6)
+const QUICK_ACTIONS = [
+    { label: "📄 Documents",  query: "documents" },
+    { label: "👤 Eligibility", query: "eligibility" },
+    { label: "📝 Steps",       query: "steps" },
+] as const;
+
+// Client-side fallback defaults (Requirement 8)
+function applyAssistantDefaults(data: AssistantData): AssistantData {
+    return {
+        summary:     data.summary || "",
+        eligibility: data.eligibility?.length  ? data.eligibility  : ["Registered applicant"],
+        documents:   data.documents?.length    ? data.documents    : ["Aadhaar Card", "Bank Passbook"],
+        steps:       data.steps?.length        ? data.steps        : ["Visit official department portal", "Submit application"],
+        apply_link:  data.apply_link || "",
+    };
+}
+
+function AssistantBubble({ data, onQuick }: { data: AssistantData; onQuick: (q: string) => void }) {
+    return (
+        <div className="space-y-3">
+            {/* Summary */}
+            {data.summary && (
+                <p className="text-sm text-foreground/90 leading-relaxed">{data.summary}</p>
+            )}
+            {/* Eligibility */}
+            {data.eligibility?.length > 0 && (
+                <div className="space-y-1">
+                    <p className="text-[10px] font-semibold text-blue-400 uppercase tracking-wider">👤 Eligibility</p>
+                    <ul className="space-y-1">
+                        {data.eligibility.map((e, i) => (
+                            <li key={i} className="flex gap-2 text-xs text-foreground/80">
+                                <span className="text-agro-green-400 shrink-0">•</span>{e}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+            {/* Documents */}
+            {data.documents?.length > 0 && (
+                <div className="space-y-1">
+                    <p className="text-[10px] font-semibold text-yellow-400 uppercase tracking-wider">📄 Documents Required</p>
+                    <ul className="space-y-1">
+                        {data.documents.map((d, i) => (
+                            <li key={i} className="flex gap-2 text-xs text-foreground/80">
+                                <span className="text-yellow-400 shrink-0">•</span>{d}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+            {/* Steps */}
+            {data.steps?.length > 0 && (
+                <div className="space-y-1">
+                    <p className="text-[10px] font-semibold text-agro-green-400 uppercase tracking-wider">🪜 How to Apply</p>
+                    <ol className="space-y-1">
+                        {data.steps.map((s, i) => (
+                            <li key={i} className="flex gap-2 text-xs text-foreground/80">
+                                <span className="text-agro-green-400 shrink-0 font-medium">{i + 1}.</span>{s}
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            )}
+            {/* Apply link */}
+            {data.apply_link && (
+                <a href={data.apply_link} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg
+                               bg-agro-green-500/20 text-agro-green-300 border border-agro-green-500/30
+                               hover:bg-agro-green-500/30 transition-all">
+                    Apply Now <ExternalLink className="h-3 w-3" />
+                </a>
+            )}
+            {/* Quick-action buttons */}
+            <div className="flex gap-2 pt-1 flex-wrap">
+                {QUICK_ACTIONS.map(({ label, query }) => (
+                    <button
+                        key={query}
+                        onClick={() => onQuick(query)}
+                        className={`text-[11px] px-2.5 py-1 rounded-lg border transition-all ${
+                            query === "documents"
+                                ? "bg-yellow-500/10 text-yellow-300 border-yellow-500/25 hover:bg-yellow-500/20"
+                                : query === "eligibility"
+                                ? "bg-blue-500/10 text-blue-300 border-blue-500/25 hover:bg-blue-500/20"
+                                : "bg-agro-green-500/10 text-agro-green-300 border-agro-green-500/25 hover:bg-agro-green-500/20"
+                        }`}
+                    >
+                        {label}
+                    </button>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+function SchemeAssistantChat({
+    activeScheme,
+    onClearScheme,
+}: {
+    activeScheme: { name: string; description: string } | null;
+    onClearScheme: () => void;
+}) {
+    const [messages, setMessages] = useState<ChatMessage[]>([
+        {
+            role: "assistant",
+            content: "👋 Hello! Select a scheme using the **Ask AI** button on any scheme card, and I'll give you full details — eligibility, documents, and how to apply.",
+            timestamp: new Date(),
+        },
+    ]);
+    const [input, setInput] = useState("");
+    const [loading, setLoading] = useState(false);
+    const bottomRef = useRef<HTMLDivElement>(null);
+    const prevSchemeRef = useRef<string | null>(null);
+
+    useEffect(() => {
+        bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    }, [messages]);
+
+    // Auto-send "Give full details" when a new scheme is selected
+    useEffect(() => {
+        if (activeScheme && activeScheme.name !== prevSchemeRef.current) {
+            prevSchemeRef.current = activeScheme.name;
+            setMessages([{
+                role: "assistant",
+                content: `📌 Active scheme: **${activeScheme.name}**\nFetching full details…`,
+                timestamp: new Date(),
+            }]);
+            callAssistant("Give full details", [], activeScheme);
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [activeScheme]);
+
+    const callAssistant = async (
+        query: string,
+        memory: ChatMessage[],
+        scheme: { name: string; description: string } | null,
+    ) => {
+        if (!scheme) return;
+        setLoading(true);
+        const chatMemory = memory.slice(-3).map((m) => ({
+            role: m.role,
+            content: m.schemeData ? m.schemeData.summary : m.content,
+        }));
+        try {
+            const res = await fetch("/api/schemes/assistant", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    scheme_name: scheme.name,
+                    description: scheme.description,
+                    user_query: query,
+                    chat_memory: chatMemory,
+                }),
+            });
+            const raw: AssistantData = await res.json();
+            // Apply client-side fallback defaults before storing
+            const data = applyAssistantDefaults(raw);
+            setMessages((prev) => [
+                ...prev,
+                { role: "assistant", content: "", schemeData: data, timestamp: new Date() },
+            ]);
+        } catch {
+            setMessages((prev) => [
+                ...prev,
+                { role: "assistant", content: "Connection error. Make sure the backend is running.", timestamp: new Date() },
+            ]);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const sendMessage = async (overrideText?: string) => {
+        const text = (overrideText ?? input).trim();
+        if (!text || loading) return;
+        if (!overrideText) setInput("");
+        if (!activeScheme) {
+            setMessages((prev) => [...prev, {
+                role: "assistant",
+                content: "Please select a scheme first using the **Ask AI** button on any scheme card.",
+                timestamp: new Date(),
+            }]);
+            return;
+        }
+        const userMsg: ChatMessage = { role: "user", content: text, timestamp: new Date() };
+        setMessages((prev) => {
+            const next = [...prev, userMsg];
+            callAssistant(text, next, activeScheme);
+            return next;
+        });
+    };
+
+    return (
+        <div className="flex flex-col h-full">
+            {/* Active scheme banner */}
+            {activeScheme && (
+                <div className="mx-3 mt-3 mb-0 flex items-center gap-2 px-3 py-2 rounded-xl
+                                bg-blue-500/10 border border-blue-500/25 text-xs text-blue-300">
+                    <Bot className="h-3.5 w-3.5 shrink-0" />
+                    <span className="flex-1 truncate font-medium">{activeScheme.name}</span>
+                    <button onClick={onClearScheme}
+                        className="hover:text-white transition-colors shrink-0">
+                        <X className="h-3.5 w-3.5" />
+                    </button>
+                </div>
+            )}
+
+            {/* Messages */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 min-h-0">
+                {messages.map((msg, i) => (
+                    <div key={i} className={`flex gap-2 ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
+                        {msg.role === "assistant" && (
+                            <div className="shrink-0 w-7 h-7 rounded-full bg-agro-green-500/20
+                                            border border-agro-green-500/30 flex items-center justify-center mt-0.5">
+                                <Bot className="h-3.5 w-3.5 text-agro-green-400" />
+                            </div>
+                        )}
+                        <div className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                            msg.role === "user"
+                                ? "bg-agro-green-500 text-white rounded-tr-sm"
+                                : "bg-muted/50 text-foreground/90 rounded-tl-sm border border-border/40"
+                        }`}>
+                            {msg.schemeData
+                                ? <AssistantBubble data={msg.schemeData} onQuick={(q) => sendMessage(q)} />
+                                : <p style={{ whiteSpace: "pre-wrap" }}>{msg.content}</p>
+                            }
+                        </div>
+                    </div>
+                ))}
+                {loading && (
+                    <div className="flex gap-2 justify-start">
+                        <div className="w-7 h-7 rounded-full bg-agro-green-500/20 border border-agro-green-500/30
+                                        flex items-center justify-center mt-0.5 shrink-0">
+                            <Bot className="h-3.5 w-3.5 text-agro-green-400" />
+                        </div>
+                        <div className="bg-muted/50 border border-border/40 rounded-2xl rounded-tl-sm px-4 py-3">
+                            <div className="flex gap-1">
+                                {[0, 1, 2].map((i) => (
+                                    <div key={i} className="w-1.5 h-1.5 rounded-full bg-agro-green-400 animate-bounce"
+                                         style={{ animationDelay: `${i * 150}ms` }} />
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                )}
+                <div ref={bottomRef} />
+            </div>
+
+            {/* Input */}
+            <div className="p-4 border-t border-border/40 space-y-2">
+                {!activeScheme && (
+                    <p className="text-[10px] text-muted-foreground/50 text-center">
+                        Select a scheme with <span className="text-blue-400">Ask AI</span> to start
+                    </p>
+                )}
+                <div className="flex gap-2">
+                    <input
+                        id="scheme-assistant-input"
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
+                        onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && sendMessage()}
+                        placeholder={activeScheme ? "Ask about eligibility, documents…" : "Select a scheme first…"}
+                        className="flex-1 bg-input/50 border border-border/50 rounded-xl px-3.5 py-2.5
+                                   text-sm placeholder:text-muted-foreground/50 focus:outline-none
+                                   focus:border-agro-green-500/60 focus:ring-1 focus:ring-agro-green-500/30
+                                   transition-all"
+                        disabled={loading || !activeScheme}
+                    />
+                    <button
+                        id="scheme-assistant-send"
+                        onClick={() => sendMessage()}
+                        disabled={loading || !input.trim() || !activeScheme}
+                        className="px-3 py-2.5 rounded-xl bg-agro-green-500 hover:bg-agro-green-400
+                                   disabled:opacity-40 disabled:cursor-not-allowed text-white
+                                   transition-colors shrink-0"
+                    >
+                        <Send className="h-4 w-4" />
+                    </button>
+                </div>
+                <p className="text-[10px] text-muted-foreground/40 text-center">
+                    TinyLlama · ⚡ Few-Shot · Memory: last 3 msgs
+                </p>
+            </div>
+        </div>
+    );
+}
+
+// Legacy simple chat (used as fallback in advisor tab search mode)
 function SchemeAdvisorChat() {
     const [messages, setMessages] = useState<ChatMessage[]>([
         {
@@ -390,6 +698,23 @@ export default function SchemesClient() {
     const [hasSearched, setHasSearched] = useState(false);
     const [hasFiltered, setHasFiltered] = useState(false);
 
+    // ── Shared active scheme for assistant ──────────────────────────────────
+    const [activeScheme, setActiveScheme] = useState<{ name: string; description: string } | null>(null);
+    const [chatFullscreen, setChatFullscreen] = useState(false);
+
+    // Escape key exits fullscreen chat
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setChatFullscreen(false); };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, []);
+
+    const handleSelectForChat = (scheme: Scheme) => {
+        setActiveScheme({ name: scheme.name, description: scheme.description });
+        // On mobile, switch to the advisor tab automatically
+        setActiveTab("advisor");
+    };
+
     // Profile state
     const [profile, setProfile] = useState({
         state: "",
@@ -450,7 +775,7 @@ export default function SchemesClient() {
     const tabs: { key: Tab; label: string; icon: React.ReactNode }[] = [
         { key: "search", label: "AI Search", icon: <Search className="h-4 w-4" /> },
         { key: "profile", label: "My Profile", icon: <Filter className="h-4 w-4" /> },
-        { key: "advisor", label: "Scheme Advisor", icon: <MessageCircle className="h-4 w-4" /> },
+        { key: "advisor", label: "AI Chat", icon: <MessageCircle className="h-4 w-4" /> },
     ];
 
     return (
@@ -472,12 +797,14 @@ export default function SchemesClient() {
                                 Government Support for Farmers
                             </div>
                             <h1 className="text-3xl md:text-4xl font-bold gradient-text mb-3">
-                                Scheme Finder & Advisor
+                                Scheme Advisor & AI Chat
                             </h1>
                             <p className="text-muted-foreground text-base leading-relaxed">
                                 Discover <span className="text-agro-green-400 font-medium">948+ government schemes</span>{" "}
-                                — subsidies, loans, insurance, and crop support programs.
-                                Search using AI or filter by your farmer profile.
+                                — subsidies, loans, insurance, and crop support.
+                                Search with AI, filter by profile, and use the{" "}
+                                <span className="text-agro-green-400 font-medium">memory-aware AI chat</span>{" "}
+                                to get eligibility criteria, required documents and application steps.
                             </p>
                         </div>
                     </div>
@@ -581,7 +908,7 @@ export default function SchemesClient() {
                                             </p>
                                             <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
                                                 {searchResults.map((s, i) => (
-                                                    <SchemeCard key={i} scheme={s} onExplain={setExplainScheme} />
+                                                    <SchemeCard key={i} scheme={s} onExplain={setExplainScheme} onSelectForChat={handleSelectForChat} />
                                                 ))}
                                             </div>
                                         </>
@@ -732,7 +1059,7 @@ export default function SchemesClient() {
                                             </p>
                                             <div className="grid sm:grid-cols-2 gap-4">
                                                 {profileResults.map((s, i) => (
-                                                    <SchemeCard key={i} scheme={s} onExplain={setExplainScheme} />
+                                                    <SchemeCard key={i} scheme={s} onExplain={setExplainScheme} onSelectForChat={handleSelectForChat} />
                                                 ))}
                                             </div>
                                         </>
@@ -747,23 +1074,34 @@ export default function SchemesClient() {
 
                             {/* ── ADVISOR TAB (mobile) ── */}
                             {activeTab === "advisor" && (
-                                <div className="lg:hidden h-[500px] rounded-2xl border border-border/50
-                                                bg-card/50 overflow-hidden flex flex-col">
-                                    <div className="px-4 py-3 border-b border-border/40 flex items-center gap-2">
-                                        <Bot className="h-4 w-4 text-agro-green-400" />
-                                        <span className="font-medium text-sm">Scheme Advisor</span>
-                                        <span className="ml-auto text-[10px] px-2 py-0.5 rounded-full
-                                                         bg-agro-green-500/15 text-agro-green-400
-                                                         border border-agro-green-500/30">
-                                            TinyLlama · RAG
-                                        </span>
+                                <div className="lg:hidden rounded-2xl border border-border/50
+                                                bg-card/50 overflow-hidden flex flex-col"
+                                     style={{ height: chatFullscreen ? 0 : 600 }}>
+                                    <div className="px-4 py-3 border-b border-border/40 flex items-center gap-2 shrink-0">
+                                        <div className="p-1.5 rounded-lg bg-agro-green-500/15 border border-agro-green-500/30">
+                                            <Bot className="h-3.5 w-3.5 text-agro-green-400" />
+                                        </div>
+                                        <div>
+                                            <p className="font-medium text-sm">Scheme Assistant</p>
+                                            <p className="text-[10px] text-muted-foreground/60">Memory · Few-Shot · TinyLlama</p>
+                                        </div>
+                                        <button
+                                            onClick={() => setChatFullscreen(true)}
+                                            className="ml-auto p-1.5 rounded-lg hover:bg-white/10 transition-colors text-muted-foreground/60 hover:text-foreground"
+                                            title="Expand to full screen"
+                                        >
+                                            <Maximize2 className="h-3.5 w-3.5" />
+                                        </button>
                                     </div>
-                                    <SchemeAdvisorChat />
+                                    <SchemeAssistantChat
+                                        activeScheme={activeScheme}
+                                        onClearScheme={() => setActiveScheme(null)}
+                                    />
                                 </div>
                             )}
                         </div>
 
-                        {/* ── Right: Chatbot (desktop) ── */}
+                        {/* ── Right: Assistant Panel (desktop) ── */}
                         <div className="hidden lg:flex flex-col h-[calc(100vh-200px)] sticky top-20
                                         rounded-2xl border border-border/50 bg-card/50 overflow-hidden">
                             <div className="px-4 py-3 border-b border-border/40 flex items-center gap-2 shrink-0">
@@ -771,17 +1109,75 @@ export default function SchemesClient() {
                                     <Bot className="h-3.5 w-3.5 text-agro-green-400" />
                                 </div>
                                 <div>
-                                    <p className="font-semibold text-sm">Scheme Advisor</p>
-                                    <p className="text-[10px] text-muted-foreground/60">TinyLlama · RAG · 948 schemes</p>
+                                    <p className="font-semibold text-sm">Scheme Assistant</p>
+                                    <p className="text-[10px] text-muted-foreground/60">Memory · Few-Shot · TinyLlama</p>
                                 </div>
-                                <span className="ml-auto w-2 h-2 rounded-full bg-agro-green-400 animate-pulse" />
+                                <button
+                                    onClick={() => setChatFullscreen(true)}
+                                    className="ml-auto p-1.5 rounded-lg hover:bg-white/10 transition-colors text-muted-foreground/60 hover:text-foreground"
+                                    title="Expand to full screen"
+                                >
+                                    <Maximize2 className="h-3.5 w-3.5" />
+                                </button>
                             </div>
-                            <SchemeAdvisorChat />
+                            <SchemeAssistantChat
+                                activeScheme={activeScheme}
+                                onClearScheme={() => setActiveScheme(null)}
+                            />
                         </div>
 
                     </div>
                 </div>
             </div>
+
+            {/* ── Fullscreen Chat Overlay ── */}
+            {chatFullscreen && (
+                <div
+                    className="fixed inset-0 z-50 flex flex-col"
+                    style={{
+                        background: "rgba(5, 10, 15, 0.97)",
+                        backdropFilter: "blur(24px)",
+                    }}
+                >
+                    {/* Overlay header */}
+                    <div className="flex items-center gap-3 px-5 py-3.5 border-b border-border/40
+                                    bg-card/60 backdrop-blur-md shrink-0">
+                        <div className="p-1.5 rounded-lg bg-agro-green-500/20 border border-agro-green-500/40">
+                            <Bot className="h-4 w-4 text-agro-green-400" />
+                        </div>
+                        <div>
+                            <p className="font-semibold text-sm">Scheme Assistant</p>
+                            <p className="text-[10px] text-muted-foreground/60">Memory · Few-Shot · TinyLlama</p>
+                        </div>
+                        <span className="w-2 h-2 rounded-full bg-agro-green-400 animate-pulse" />
+                        {activeScheme && (
+                            <span className="ml-2 px-2 py-0.5 rounded-full text-[10px] font-medium
+                                             bg-agro-green-500/15 text-agro-green-300 border border-agro-green-500/25
+                                             max-w-[260px] truncate hidden sm:inline-block">
+                                {activeScheme.name}
+                            </span>
+                        )}
+                        <button
+                            onClick={() => setChatFullscreen(false)}
+                            className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg
+                                       text-xs text-muted-foreground hover:text-foreground
+                                       hover:bg-white/10 transition-all border border-border/30"
+                            title="Exit full screen"
+                        >
+                            <Minimize2 className="h-3.5 w-3.5" />
+                            <span className="hidden sm:inline">Exit Full Screen</span>
+                        </button>
+                    </div>
+
+                    {/* Chat fills remaining height */}
+                    <div className="flex-1 min-h-0 overflow-hidden">
+                        <SchemeAssistantChat
+                            activeScheme={activeScheme}
+                            onClearScheme={() => { setActiveScheme(null); setChatFullscreen(false); }}
+                        />
+                    </div>
+                </div>
+            )}
         </>
     );
 }

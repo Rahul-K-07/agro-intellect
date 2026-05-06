@@ -41,6 +41,28 @@ const DISTRICT_PRODUCTION: Record<string, number> = {
     "Kasaragod": 130000,
 };
 
+// Short agronomic descriptions for each crop found in Kerala districts
+const CROP_DESCRIPTIONS: Record<string, string> = {
+    "Coconut":      "Kerala's signature cash crop — used for oil, coir, and toddy. Thrives in coastal sandy loam.",
+    "Cashew":       "Grows on laterite slopes. Harvested Feb–May; nuts and apple both have market value.",
+    "Rice":         "Paddy dominates wetlands and kuttanad. Kharif and Rabi seasons; needs well-irrigated fields.",
+    "Areca Nut":    "Betel-nut palm; intercropped with coconut. High-value cash crop for northern Kerala.",
+    "Pepper":       "'Black gold' of Malabar — a climbing vine needing shade trees. Vulnerable to Phytophthora.",
+    "Coffee":       "Shade-grown Robusta/Arabica in Wayanad's misty hills. Harvested Nov–Jan.",
+    "Tea":          "Grown at 1000–2000 m altitude; Munnar and Wayanad estates. Produces CTC and orthodox grades.",
+    "Cardamom":     "'Queen of Spices'; shade-grown under jungle trees in Idukki. Best quality from 600–1500 m.",
+    "Ginger":       "Short-duration spice crop (8–9 months). Prefers well-drained loamy soil with partial shade.",
+    "Banana":       "Nendran variety is Kerala's prized cooking banana. Grows year-round in fertile alluvial soil.",
+    "Plantain":     "Closely related to banana; used raw and ripe. High demand in local and export markets.",
+    "Sugarcane":    "Grown in Palakkad plains with canal irrigation. 10–12 month crop; used for jaggery and sugar mills.",
+    "Tapioca":      "Drought-hardy root crop; staple food and industrial starch source. Grows in poor laterite soils.",
+    "Rubber":       "Hevea brasiliensis plantations in midland Kerala. Latex tapped early morning; 5–30 yr productive life.",
+    "Coir":         "Fibre from coconut husk; Alappuzha is the coir capital. Used in mats, ropes, and eco-products.",
+    "Fishing":      "Alappuzha's backwaters support freshwater & brackish fisheries — Kerala's blue economy.",
+    "Black Pepper": "Same as pepper — Thiruvananthapuram's hill areas grow quality black pepper vines on shade trees.",
+};
+
+
 export default function KeralaMapClient() {
     const [selectedDistrict, setSelectedDistrict] = useState<DistrictInfo | null>(null);
 
@@ -92,11 +114,18 @@ export default function KeralaMapClient() {
                             <h4 className="font-semibold text-xs text-muted-foreground uppercase tracking-wide mb-3 flex items-center gap-1.5">
                                 <Leaf className="h-3.5 w-3.5 text-agro-green-400" /> Best Crops
                             </h4>
-                            <div className="space-y-2">
+                            <div className="space-y-3">
                                 {selectedDistrict.crops.map((crop, i) => (
-                                    <div key={crop} className="flex items-center gap-2">
-                                        <span className="text-xs font-bold text-agro-green-400 w-4">{i + 1}.</span>
-                                        <span className="text-sm font-medium">{crop}</span>
+                                    <div key={crop} className="flex gap-2.5">
+                                        <span className="text-xs font-bold text-agro-green-400 w-4 shrink-0 pt-0.5">{i + 1}.</span>
+                                        <div>
+                                            <p className="text-sm font-medium text-foreground">{crop}</p>
+                                            {CROP_DESCRIPTIONS[crop] && (
+                                                <p className="text-[11px] text-muted-foreground/70 leading-relaxed mt-0.5">
+                                                    {CROP_DESCRIPTIONS[crop]}
+                                                </p>
+                                            )}
+                                        </div>
                                     </div>
                                 ))}
                             </div>

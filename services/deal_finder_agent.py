@@ -452,58 +452,86 @@ def _scrape_amazon(fertilizer: str, location: str) -> List[DealResult]:
 # Links point to search-result pages with the specific fertilizer pre-filled
 _MOCK_DEALS: Dict[str, List[dict]] = {
     "Urea": [
-        {"store": "IndiaMART",    "product": "Urea 50kg Bag (IFFCO)",  "price": 390.0,  "rating": 4.2,
+        {"store": "IndiaMART",    "product": "Urea 50kg Bag (IFFCO)",        "price": 390.0, "rating": 4.2,
          "link": "https://www.indiamart.com/search.mp?ss=urea+fertilizer+50kg"},
-        {"store": "BigHaat",      "product": "IFFCO Urea 50kg",         "price": 420.0,  "rating": 4.5,
+        {"store": "BigHaat",      "product": "IFFCO Urea 50kg",               "price": 420.0, "rating": 4.5,
          "link": "https://www.bighaat.com/search?type=product&q=urea+fertilizer"},
-        {"store": "Amazon India", "product": "Urea Fertilizer 25kg",    "price": 230.0,  "rating": 4.1,
+        {"store": "Amazon India", "product": "Urea Fertilizer 25kg",          "price": 230.0, "rating": 4.1,
          "link": "https://www.amazon.in/s?k=urea+fertilizer+agriculture"},
-        {"store": "Flipkart",     "product": "Urea Fertilizer 50kg",    "price": 400.0,  "rating": 4.3,
+        {"store": "Flipkart",     "product": "Urea Fertilizer 50kg",          "price": 400.0, "rating": 4.3,
          "link": "https://www.flipkart.com/search?q=urea+fertilizer&marketplace=FLIPKART"},
+        {"store": "IndiaMART",    "product": "Prilled Urea 46% N – 25kg",    "price": 210.0, "rating": 4.0,
+         "link": "https://www.indiamart.com/search.mp?ss=prilled+urea+fertilizer"},
+        {"store": "BigHaat",      "product": "Coated Urea Slow-Release 5kg", "price": 480.0, "rating": 4.6,
+         "link": "https://www.bighaat.com/search?type=product&q=coated+urea"},
     ],
     "DAP": [
-        {"store": "IndiaMART",    "product": "DAP 50kg Bag (IFFCO)",   "price": 1350.0, "rating": 4.4,
+        {"store": "IndiaMART",    "product": "DAP 50kg Bag (IFFCO)",          "price": 1350.0, "rating": 4.4,
          "link": "https://www.indiamart.com/search.mp?ss=dap+fertilizer+50kg"},
-        {"store": "BigHaat",      "product": "DAP Fertilizer 50kg",     "price": 1320.0, "rating": 4.6,
+        {"store": "BigHaat",      "product": "DAP Fertilizer 50kg",           "price": 1320.0, "rating": 4.6,
          "link": "https://www.bighaat.com/search?type=product&q=DAP+fertilizer"},
-        {"store": "Amazon India", "product": "DAP Di-Ammonium Phosphate 25kg","price": 720.0, "rating": 4.2,
+        {"store": "Amazon India", "product": "DAP Di-Ammonium Phosphate 25kg","price": 720.0,  "rating": 4.2,
          "link": "https://www.amazon.in/s?k=DAP+di-ammonium+phosphate+fertilizer"},
-        {"store": "Flipkart",     "product": "DAP Fertilizer 5kg",      "price": 170.0,  "rating": 4.0,
+        {"store": "Flipkart",     "product": "DAP Fertilizer 5kg",            "price": 170.0,  "rating": 4.0,
          "link": "https://www.flipkart.com/search?q=DAP+fertilizer&marketplace=FLIPKART"},
+        {"store": "IndiaMART",    "product": "Granular DAP 18-46-0 10kg",    "price": 280.0,  "rating": 4.1,
+         "link": "https://www.indiamart.com/search.mp?ss=granular+dap+fertilizer"},
+        {"store": "BigHaat",      "product": "Water-Soluble DAP 1kg",         "price": 90.0,   "rating": 4.4,
+         "link": "https://www.bighaat.com/search?type=product&q=water+soluble+dap"},
     ],
     "20-20": [
-        {"store": "IndiaMART",    "product": "NPK 20-20-0 50kg",        "price": 1250.0, "rating": 4.1,
+        {"store": "IndiaMART",    "product": "NPK 20-20-0 50kg",              "price": 1250.0, "rating": 4.1,
          "link": "https://www.indiamart.com/search.mp?ss=npk+20-20+fertilizer"},
-        {"store": "BigHaat",      "product": "NPK 20:20:0 Fertilizer",  "price": 1200.0, "rating": 4.3,
+        {"store": "BigHaat",      "product": "NPK 20:20:0 Fertilizer",        "price": 1200.0, "rating": 4.3,
          "link": "https://www.bighaat.com/search?type=product&q=npk+20-20"},
-        {"store": "Amazon India", "product": "NPK 20-20 Water Soluble 1kg","price": 180.0, "rating": 4.0,
+        {"store": "Amazon India", "product": "NPK 20-20 Water Soluble 1kg",   "price": 180.0,  "rating": 4.0,
          "link": "https://www.amazon.in/s?k=NPK+20-20+fertilizer"},
+        {"store": "Flipkart",     "product": "NPK 20-20-0 Complex 5kg",       "price": 145.0,  "rating": 3.9,
+         "link": "https://www.flipkart.com/search?q=NPK+20-20+fertilizer"},
+        {"store": "IndiaMART",    "product": "NPK 20-20-0 Bulk 100kg",        "price": 2300.0, "rating": 4.2,
+         "link": "https://www.indiamart.com/search.mp?ss=npk+20-20+bulk"},
     ],
     "17-17-17": [
-        {"store": "IndiaMART",    "product": "NPK 17-17-17 Complex 50kg","price": 1450.0, "rating": 4.2,
+        {"store": "IndiaMART",    "product": "NPK 17-17-17 Complex 50kg",    "price": 1450.0, "rating": 4.2,
          "link": "https://www.indiamart.com/search.mp?ss=npk+17-17-17+fertilizer"},
-        {"store": "BigHaat",      "product": "Complex NPK 17:17:17",     "price": 1380.0, "rating": 4.5,
+        {"store": "BigHaat",      "product": "Complex NPK 17:17:17",          "price": 1380.0, "rating": 4.5,
          "link": "https://www.bighaat.com/search?type=product&q=npk+17-17-17"},
-        {"store": "Amazon India", "product": "NPK 17-17-17 Fertilizer 1kg","price": 60.0, "rating": 4.3,
+        {"store": "Amazon India", "product": "NPK 17-17-17 Fertilizer 1kg",  "price": 60.0,   "rating": 4.3,
          "link": "https://www.amazon.in/s?k=NPK+17-17-17+fertilizer"},
+        {"store": "Flipkart",     "product": "NPK 17-17-17 Complex 5kg",     "price": 290.0,  "rating": 4.0,
+         "link": "https://www.flipkart.com/search?q=NPK+17-17-17+complex"},
+        {"store": "IndiaMART",    "product": "Balanced NPK 17:17:17 25kg",   "price": 750.0,  "rating": 4.1,
+         "link": "https://www.indiamart.com/search.mp?ss=balanced+npk+17-17-17"},
     ],
     "14-35-14": [
-        {"store": "BigHaat",      "product": "NPK 14-35-14 Water Soluble","price": 1600.0,"rating": 4.3,
+        {"store": "BigHaat",      "product": "NPK 14-35-14 Water Soluble",   "price": 1600.0, "rating": 4.3,
          "link": "https://www.bighaat.com/search?type=product&q=npk+14-35-14"},
-        {"store": "Amazon India", "product": "NPK 14-35-14 1kg",         "price": 75.0,   "rating": 4.1,
+        {"store": "Amazon India", "product": "NPK 14-35-14 1kg",             "price": 75.0,   "rating": 4.1,
          "link": "https://www.amazon.in/s?k=NPK+14-35-14+fertilizer"},
+        {"store": "IndiaMART",    "product": "High-P NPK 14-35-14 50kg",    "price": 1750.0, "rating": 4.0,
+         "link": "https://www.indiamart.com/search.mp?ss=npk+14-35-14"},
+        {"store": "Flipkart",     "product": "NPK 14-35-14 Soluble 500g",   "price": 55.0,   "rating": 3.9,
+         "link": "https://www.flipkart.com/search?q=NPK+14-35-14"},
     ],
     "10-26-26": [
-        {"store": "IndiaMART",    "product": "NPK 10-26-26 50kg Bag",   "price": 1500.0, "rating": 4.2,
+        {"store": "IndiaMART",    "product": "NPK 10-26-26 50kg Bag",        "price": 1500.0, "rating": 4.2,
          "link": "https://www.indiamart.com/search.mp?ss=npk+10-26-26+fertilizer"},
-        {"store": "Amazon India", "product": "NPK 10-26-26 Fertilizer", "price": 90.0,   "rating": 4.0,
+        {"store": "Amazon India", "product": "NPK 10-26-26 Fertilizer",      "price": 90.0,   "rating": 4.0,
          "link": "https://www.amazon.in/s?k=NPK+10-26-26+fertilizer"},
+        {"store": "BigHaat",      "product": "NPK 10:26:26 Complex",         "price": 1420.0, "rating": 4.3,
+         "link": "https://www.bighaat.com/search?type=product&q=npk+10-26-26"},
+        {"store": "Flipkart",     "product": "NPK 10-26-26 5kg Pack",        "price": 170.0,  "rating": 3.8,
+         "link": "https://www.flipkart.com/search?q=NPK+10-26-26+fertilizer"},
     ],
     "28-28": [
-        {"store": "IndiaMART",    "product": "NPK 28-28-0 50kg Complex","price": 1700.0, "rating": 4.0,
+        {"store": "IndiaMART",    "product": "NPK 28-28-0 50kg Complex",     "price": 1700.0, "rating": 4.0,
          "link": "https://www.indiamart.com/search.mp?ss=npk+28-28+fertilizer"},
-        {"store": "BigHaat",      "product": "NPK 28-28 Fertilizer",    "price": 1650.0, "rating": 4.2,
+        {"store": "BigHaat",      "product": "NPK 28-28 Fertilizer",         "price": 1650.0, "rating": 4.2,
          "link": "https://www.bighaat.com/search?type=product&q=npk+28-28"},
+        {"store": "Amazon India", "product": "NPK 28-28-0 1kg Soluble",      "price": 95.0,   "rating": 4.0,
+         "link": "https://www.amazon.in/s?k=NPK+28-28+fertilizer"},
+        {"store": "Flipkart",     "product": "NPK 28-28-0 Complex 5kg",      "price": 340.0,  "rating": 3.9,
+         "link": "https://www.flipkart.com/search?q=NPK+28-28+fertilizer"},
     ],
 }
 
@@ -614,7 +642,7 @@ def find_best_deals(
         logger.warning("No deals found at all – using generic cached fallback.")
         all_deals = _get_mock_deals("Urea")
 
-    # Deduplicate by (store, product-prefix) pair, then sort
+    # ── Deduplicate by (store, product-prefix) pair ───────────────────────────
     seen: set = set()
     unique: List[DealResult] = []
     for deal in all_deals:
@@ -622,6 +650,25 @@ def find_best_deals(
         if key not in seen:
             seen.add(key)
             unique.append(deal)
+
+    # ── Pad with cached mock deals if live results < top_n ───────────────────
+    # Cycle through the requested fertilizers and their mock entries until
+    # we have enough results so the response always contains exactly top_n items.
+    if len(unique) < top_n:
+        pad_fertilizers = list(fertilizer_list) + ["Urea", "DAP", "17-17-17", "20-20"]
+        for fert in pad_fertilizers:
+            if len(unique) >= top_n:
+                break
+            for mock in _get_mock_deals(fert.strip()):
+                if len(unique) >= top_n:
+                    break
+                key = (mock.store, mock.product.lower()[:40])
+                if key not in seen:
+                    seen.add(key)
+                    unique.append(mock)
+        logger.info(
+            "Padded results with cached deals. Total after padding: %d", len(unique)
+        )
 
     unique.sort(key=lambda d: d.score)
     return unique[:top_n]
